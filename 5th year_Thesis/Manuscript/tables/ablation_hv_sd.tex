@@ -1,0 +1,47 @@
+\begin{table}[H]
+\centering
+\small
+\caption{HV ratio of QMEA-SK and its ablated variants (single-day instances).}
+\label{tab:ablation-hv-sd}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Instance & QMEA-SK & QMEA-SK/-PR & QMEA-SK/-SK & QMEA-SK/-QO \\
+\midrule
+S10 & \textbf{1.000}$^{\phantom{\approx}}$ & 0.994$^{-}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ \\
+ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.003)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ \\
+\addlinespace
+S15 & \textbf{0.999}$^{\phantom{\approx}}$ & \textbf{0.999}$^{\approx}$ & \textbf{0.999}$^{\approx}$ & \textbf{0.999}$^{\approx}$ \\
+ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ \\
+\addlinespace
+S20 & 0.999$^{\phantom{\approx}}$ & 0.988$^{-}$ & \textbf{1.000}$^{\approx}$ & 0.997$^{\approx}$ \\
+ & {\footnotesize (0.002)}$^{\phantom{\approx}}$ & {\footnotesize (0.008)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.006)}$^{\phantom{\approx}}$ \\
+\addlinespace
+M40 & 0.952$^{\phantom{\approx}}$ & 0.933$^{-}$ & 0.953$^{\approx}$ & \textbf{0.955}$^{\approx}$ \\
+ & {\footnotesize (0.019)}$^{\phantom{\approx}}$ & {\footnotesize (0.023)}$^{\phantom{\approx}}$ & {\footnotesize (0.019)}$^{\phantom{\approx}}$ & {\footnotesize (0.021)}$^{\phantom{\approx}}$ \\
+\addlinespace
+M60 & 0.888$^{\phantom{\approx}}$ & 0.873$^{\approx}$ & \textbf{0.907}$^{+}$ & 0.898$^{\approx}$ \\
+ & {\footnotesize (0.027)}$^{\phantom{\approx}}$ & {\footnotesize (0.037)}$^{\phantom{\approx}}$ & {\footnotesize (0.030)}$^{\phantom{\approx}}$ & {\footnotesize (0.025)}$^{\phantom{\approx}}$ \\
+\addlinespace
+L80 & 0.932$^{\phantom{\approx}}$ & 0.817$^{-}$ & \textbf{0.938}$^{\approx}$ & 0.936$^{\approx}$ \\
+ & {\footnotesize (0.020)}$^{\phantom{\approx}}$ & {\footnotesize (0.016)}$^{\phantom{\approx}}$ & {\footnotesize (0.019)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ \\
+\addlinespace
+G100 & \textbf{0.925}$^{\phantom{\approx}}$ & 0.726$^{-}$ & 0.924$^{\approx}$ & 0.919$^{\approx}$ \\
+ & {\footnotesize (0.027)}$^{\phantom{\approx}}$ & {\footnotesize (0.034)}$^{\phantom{\approx}}$ & {\footnotesize (0.022)}$^{\phantom{\approx}}$ & {\footnotesize (0.025)}$^{\phantom{\approx}}$ \\
+\addlinespace
+G150 & \textbf{0.966}$^{\phantom{\approx}}$ & 0.741$^{-}$ & 0.955$^{-}$ & 0.954$^{-}$ \\
+ & {\footnotesize (0.012)}$^{\phantom{\approx}}$ & {\footnotesize (0.035)}$^{\phantom{\approx}}$ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ \\
+\addlinespace
+G200 & \textbf{0.967}$^{\phantom{\approx}}$ & 0.744$^{-}$ & 0.956$^{-}$ & 0.964$^{\approx}$ \\
+ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ & {\footnotesize (0.026)}$^{\phantom{\approx}}$ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ & {\footnotesize (0.009)}$^{\phantom{\approx}}$ \\
+\midrule
+$+/-/\approx$ & --$^{\phantom{\approx}}$ & 0/7/2$^{\phantom{\approx}}$ & 1/2/6$^{\phantom{\approx}}$ & 0/1/8$^{\phantom{\approx}}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: Mean of the HV ratio $\mathrm{HV}(A)/\mathrm{HV}(R)$ over 20 independent runs, with the standard deviation in parentheses below; higher is better. The superscripts $+$, $-$ and $\approx$ indicate that the algorithm is significantly better than, significantly worse than, or not significantly different from QMEA-SK (two-sided Mann--Whitney $U$ test, $\alpha=0.05$); the last row counts them. The best mean per instance is in bold.
+\end{minipage}
+\end{table}

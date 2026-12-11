@@ -1,0 +1,720 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{needspace}
+\graphicspath{{figures/}{../figures/}{./}}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7\baselineskip}
+
+% Draft helpers: numbers and generated tables/figures that come from the workstation run
+\newcommand{\tbd}[1]{\textbf{[#1]}}
+\newcommand{\maybeinput}[1]{\IfFileExists{tables/#1.tex}{\input{tables/#1.tex}}{\par\textbf{[Table pending: \detokenize{#1}]}\par}}
+\newcommand{\maybegraphic}[1]{\IfFileExists{figures/#1.png}{\includegraphics[width=\textwidth]{#1.png}}{\fbox{\textbf{[Figure pending: \detokenize{#1}]}}}}
+
+\title{Home health care routing and scheduling problems considering patient classification, outsourcing and endogenous familiarity: Modelling and a satisfaction-aware solution algorithm}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Elderly patients prefer caregivers they know. We study home health care routing and scheduling with VIP patients, who must be served by the centre, ordinary patients, who may be outsourced, hard time windows and bounded caregiver over-qualification, minimising cost and maximising satisfaction from familiarity and skill matching. We formulate a single-day mixed-integer model and a multi-day extension in which familiarity is endogenous: a caregiver becomes familiar to a patient by visiting them. We prove that satisfaction depends only on who serves whom, that every assignment move has an exact bi-objective change, and that endogenous familiarity equals the number of visits minus the number of first encounters with new caregivers, linking preference satisfaction to continuity of care. Since knowledge derived for tardiness no longer guides the search, we propose QMEA-SK, a Q-learning-based multi-objective evolutionary algorithm with a preference-guided repair, a dominance-guaranteeing local search and two-level Q-learning. On instances with up to 200 patients, two from real home care data, against seven equally tuned competitors, QMEA-SK has the best average rank on both single-day and multi-day instances, is best or statistically tied with the best on every instance with at least 80 patients and every multi-day instance, and finds 87\% to 100\% of the exact Pareto points of the small instances. Modelling endogenous rather than fixed familiarity yields more satisfaction at equal or lower cost: 2.0 to 3.6 points on average when patients have a familiarity history, and 117 points on the real data, where none exists.
+\end{abstract}
+
+\textbf{Keywords:} home health care; routing and scheduling; outsourcing; continuity of care; preference satisfaction; multi-objective evolutionary algorithm; Q-learning; knowledge-based local search.
+
+\section{Introduction}\label{sec:intro}
+
+Home health care (HHC) delivers medical and personal care to patients in their own homes and has become an important substitute for hospital and nursing-home care in ageing societies. Operating an HHC centre requires deciding which caregiver visits which patient, in which order and at what time, which is known as the home health care routing and scheduling problem (HHCRSP). The HHCRSP extends the vehicle routing problem with time windows by skill requirements, caregiver workloads and patient-centred service-quality criteria, and its operational and methodological variety has been documented in several reviews~\cite{fikar2017,dimascolo2021}.
+
+Two features of real HHC operations have received comparatively little attention. First, an HHC centre has a limited service capacity, so that some requests must be outsourced to third-party providers at a premium~\cite{fathollahifard2022}. Second, patients are not homogeneous: VIP patients (for example, contracted or medically prioritised patients) must be served by the centre itself, whereas ordinary patients may be outsourced. Ma et al.~\cite{ma2025} recently formulated an HHCRSP with patient classification and outsourcing that minimises operating cost and total tardiness, and proposed a Q-learning-based multi-objective evolutionary algorithm with problem-specific knowledge (QMEA-K) to solve it.
+
+For elderly patients, service quality is shaped less by tardiness than by \emph{who} provides the care: older patients prefer caregivers they already know, and an appropriately qualified caregiver improves perceived quality~\cite{xiang2023,fathollahifard2020}. This paper therefore studies an HHCRSP with patient classification and outsourcing in which (i) time windows are hard, (ii) a caregiver may serve a patient only if the skill grade exceeds the requirement by at most a maximum deviation, and (iii) the second objective maximises preference satisfaction, defined by caregiver--patient familiarity and skill matching. This change of objective has a consequence for the solution method that is easy to overlook: the problem-specific knowledge embedded in QMEA-K was derived for tardiness, and we show that most of it no longer points towards better solutions once satisfaction replaces tardiness.
+
+Familiarity is, moreover, not a fixed attribute of a patient--caregiver pair. In practice care is planned over a week or longer, patients receive several visits, and a caregiver who visits a patient becomes familiar to that patient. Familiarity is therefore created by the plan itself. Planning that treats familiarity as given ignores the value of continuity of care and the cost of assigning a patient to a caregiver for the first time.
+
+The contributions of the paper are as follows.
+\begin{enumerate}
+    \item A bi-objective mixed-integer programming (MIP) model of the HHCRSP with VIP/ordinary patients, outsourcing, hard time windows, bounded skill deviation, workload and centre-capacity limits, minimising operating cost and maximising preference satisfaction (Section~\ref{sec:model}), and its multi-day extension with endogenous familiarity, in which familiarity is learned through visits and outsourcing is decided for the whole planning horizon (Section~\ref{sec:multiday}).
+    \item Structural properties: satisfaction depends only on the patient--caregiver assignment, the service cost reduces to $b\,a_i s_k/r_i$, every assignment move has an exact bi-objective change, and with endogenous familiarity the familiarity part of satisfaction equals the number of visits minus the number of first encounters, that is, minus the number of caregivers who are new to the patient when the visits fall on distinct days. The last property links the familiarity-based satisfaction of preference models~\cite{xiang2023} with the caregiver-count measures of continuity-of-care models~\cite{kovacs2014,yang2021}. These properties explain why the local searches of QMEA-K are objective-neutral or satisfaction-reducing in this setting (Sections~\ref{sec:properties} and~\ref{sec:multiday}).
+    \item QMEA-SK, an extension of QMEA-K with (C1) a preference-guided repair that is consistent with the decomposition weights, (C2) a satisfaction-aware knowledge-based local search whose moves are accepted only when their exact change guarantees Pareto dominance, including a continuity move for the multi-day model, and (C3) operator-level Q-learning over an extended operator pool (Section~\ref{sec:algorithm}).
+    \item A reproducible benchmark: generated single-day and multi-day instances and two instances built from open real home care data, with 10 to 200 patients, exact Pareto fronts for the small instances computed independently of any solver output, seven competing algorithms (NSGA-II, MOEA/D, SPEA2, IMOABC, QMOEA, a multi-objective adaptive large neighbourhood search and QMEA-K) implemented on a common code base, all algorithms tuned by the same Taguchi design on separate tuning instances, an ablation study and non-parametric statistical tests (Sections~\ref{sec:experiments} and~\ref{sec:results}).
+    \item Managerial analyses: the value of modelling endogenous familiarity, the structure of the cost--satisfaction trade-off, the effect of capacity and outsourcing prices, and the robustness of Pareto plans to stochastic travel times (Section~\ref{sec:results}).
+\end{enumerate}
+
+\section{Related Work}\label{sec:related}
+
+\textbf{Problem features and objectives.} Reviews of the HHCRSP~\cite{fikar2017,dimascolo2021,grieco2021,euchi2022} document a wide variety of objectives, constraints and solution methods. Early models minimised travel cost or travel time under time windows~\cite{liu2017,shi2017}. Multi-objective formulations combine cost with service-oriented criteria such as patient satisfaction or caregiver preferences~\cite{decerle2019,fathollahifard2020,xiang2023}, consistency of care~\cite{yang2021}, or tardiness~\cite{ma2025}. Skill requirements are commonly modelled as a hierarchy in which a caregiver may serve patients with lower or equal requirements, and Xiang et al.~\cite{xiang2023} relate the actual service time and service cost to the gap between the caregiver's grade and the patient's requirement; the same relation is adopted by Ma et al.~\cite{ma2025} and in this paper. Uncertainty in travel times, service times and demand has been addressed by robust and stochastic models~\cite{carello2014,shi2019,nikzad2021}.
+
+\textbf{Outsourcing and patient classification.} In vehicle routing, the option to hand a customer over to an external carrier at a customer-specific price is studied as the routing and carrier selection problem~\cite{bolduc2007} and as the vehicle routing problem with private fleet and common carrier~\cite{cote2009}. Outsourcing plays the same role in our model, with the outsourcing price $l_i$ in place of the carrier price, except that an outsourced patient earns no satisfaction, so that the outsourcing decision affects both objectives. In home health care, outsourcing appears in Fathollahi-Fard et al.~\cite{fathollahifard2022} at the supply-chain level, and jointly with patient classification in Ma et al.~\cite{ma2025}, where VIP patients must be served by the centre and ordinary patients may be outsourced to third-party providers.
+
+\textbf{Preference satisfaction.} Xiang et al.~\cite{xiang2023} measure the preference satisfaction of patients by the caregiver's skill level and caregiver--patient familiarity and that of nurses by overtime, and solve the bi-objective model with a hybrid NSGA-II; Fathollahi-Fard et al.~\cite{fathollahifard2020} maximise patients' satisfaction in a fuzzy environment. In the model of Xiang et al.~\cite{xiang2023} familiarity is an input: whether a patient knows a caregiver does not depend on the plan.
+
+\textbf{Continuity of care and consistency.} Kovacs et al.~\cite{kovacs2014} classify consistency in vehicle routing into arrival-time, person-oriented and delivery consistency, and the consistent vehicle routing problem~\cite{groer2009} requires that each customer be served by the same driver at roughly the same time over the horizon. In home health care, person-oriented consistency is known as continuity of care. Weekly planning models assign, schedule and route the visits of several days jointly~\cite{nickel2012,cappanera2015}, and continuity enters such models in several ways: as a hard requirement that each patient has one reference caregiver~\cite{carello2014} or is served by the same caregiver within a week~\cite{gomes2019}, as fixed visits of patients already in service~\cite{heching2019}, or as a measure that is optimised or constrained together with cost~\cite{yang2021,cappanera2022,guvenkocak2024,clapper2024}. G\"{u}ven-Ko\c{c}ak et al.~\cite{guvenkocak2024} keep the same aide with each patient over a rolling horizon, and Clapper et al.~\cite{clapper2024} find on real-life-based instances that a high continuity index can be maintained without a substantial increase in schedule cost.
+
+\textbf{Familiarity created by the plan.} Learning effects that the plan itself creates have mainly been modelled in delivery operations. Zhong et al.~\cite{zhong2007} represent the familiarity of drivers with their territories by learning and forgetting curves, and Smilowitz et al.~\cite{smilowitz2013} increase the regularity with which a driver visits the same customers because regularity can improve both service quality and driver efficiency. In these studies familiarity raises the productivity of the driver; in home care it is also part of the quality of care perceived by the patient.
+
+\textbf{Solution methods.} Exact methods are limited to small instances~\cite{liu2017} unless the problem is decomposed, as in the logic-based Benders decomposition of Heching et al.~\cite{heching2019}; set-partitioning and matheuristic approaches have been used for larger instances~\cite{grenouilleau2019,nikzad2021}. Most multi-objective studies rely on evolutionary algorithms: memetic algorithms~\cite{decerle2018,decerle2019}, NSGA-II~\cite{deb2002} and MOEA/D~\cite{zhang2007} variants, and knowledge-based evolutionary algorithms~\cite{ma2023}. Machine learning is increasingly embedded in metaheuristics, for example to select algorithms or operators, to set parameters or to guide the evolution of solutions~\cite{karimimamaghan2022}. In routing, Q-learning~\cite{watkins1992} has been used to select operators~\cite{qi2022} and, in QMEA-K, to select between a dominance-based and a decomposition-based population evolution~\cite{ma2025}. Adaptive large neighbourhood search~\cite{ropke2006} is a strong single-solution alternative for routing problems with time windows.
+
+\textbf{Gap.} To the best of our knowledge, no study combines patient classification and outsourcing with a familiarity- and skill-based satisfaction objective under hard time windows. The two ways of valuing who serves whom have also remained separate: preference-based models reward familiarity but treat it as given~\cite{xiang2023}, whereas continuity-of-care models value keeping the same caregivers but, in the studies reviewed above, not as part of a satisfaction objective that also rewards skill matching. We let familiarity grow with the visits that the plan schedules, starting from a familiarity history, and show in Proposition~\ref{prop:first-encounter} that the familiarity part of satisfaction then equals the number of visits minus the number of first encounters; when a patient's visits fall on distinct days, the first encounters correspond to the caregivers who are new to the patient. The multi-day model thus links preference satisfaction with the caregiver-count measures of continuity of care. Moreover, the knowledge-based components of QMEA-K~\cite{ma2025} are tied to its tardiness objective; whether and how problem-specific knowledge should be redesigned when the service-quality objective changes has not been examined.
+
+\section{Problem Description and Mathematical Model}\label{sec:model}
+
+An HHC centre (node $0$) receives requests from a set $I=I_1\cup I_2$ of patients, where $I_1$ contains VIP patients and $I_2$ ordinary patients. VIP patients must be served by the centre; ordinary patients may be outsourced at cost $l_i$. The centre employs a set $K$ of caregivers. Caregiver $k$ has skill grade $s_k$ and fixed cost $f_k$, serves at most $q$ patients, and performs at most one route that starts and ends at the centre. The centre serves at most $g$ patients in total. Patient $i$ requires skill grade $r_i$, has standard service time $a_i$ and a hard time window $[e_i,L_i]$ for the start of service; early arrivals wait. Caregiver $k$ may serve patient $i$ only if $0\le s_k-r_i\le E$, where $E>0$ is the maximum skill deviation. Following~\cite{xiang2023,ma2025}, a more qualified caregiver works faster but at a higher unit cost: the actual service time is $u_{ik}a_i$ and the service cost is $u_{ik}a_i v_{ik} b$, with $u_{ik}=r_i/s_k$, $v_{ik}=(s_k/r_i)^2$ and unit service cost $b>0$. Travel time between nodes is $t_{ij}$ and travel cost per unit time is $w$. The familiarity indicator $p_{ik}\in\{0,1\}$ equals one if patient $i$ knows caregiver $k$.
+
+Let $V=\{0\}\cup I$ and $A=\{(i,j):i,j\in V, i\ne j\}$. The decision variables are $x_i=1$ if patient $i$ is served by the centre, $y_{ik}=1$ if caregiver $k$ serves patient $i$, $z_{ijk}=1$ if caregiver $k$ travels along arc $(i,j)$, and the service start time $c_{ik}\ge 0$. The model is
+\begin{align}
+    \min\ F_1 &= \sum_{k\in K}\sum_{j\in I} f_k z_{0jk} + \sum_{i\in I}\sum_{k\in K} u_{ik}a_i v_{ik} b\, y_{ik}
+        + w\sum_{k\in K}\sum_{(i,j)\in A} t_{ij} z_{ijk} + \sum_{i\in I_2} l_i (1-x_i), \label{eq:f1}\\
+    \max\ F_2 &= \sum_{i\in I}\sum_{k\in K} \sigma_{ik}\, y_{ik}, \qquad \sigma_{ik}=p_{ik}+\frac{s_k-r_i}{E}, \label{eq:f2}
+\end{align}
+subject to
+\begin{align}
+    & x_i = 1, && i\in I_1, \label{eq:vip}\\
+    & \sum_{k\in K} y_{ik} = x_i, && i\in I, \\
+    & \sum_{j:(j,i)\in A} z_{jik} = \sum_{j:(i,j)\in A} z_{ijk} = y_{ik}, && i\in I,\ k\in K, \\
+    & \sum_{j\in I} z_{0jk} = \sum_{j\in I} z_{j0k} \le 1, && k\in K, \\
+    & c_{ik} \ge t_{0i} - M(1-z_{0ik}), && i\in I,\ k\in K, \\
+    & c_{jk} \ge c_{ik} + u_{ik}a_i + t_{ij} - M(1-z_{ijk}), && i,j\in I,\ i\ne j,\ k\in K, \\
+    & e_i y_{ik} \le c_{ik} \le L_i + M(1-y_{ik}), && i\in I,\ k\in K, \label{eq:tw}\\
+    & s_k - r_i \ge -M(1-y_{ik}),\quad s_k - r_i \le E + M(1-y_{ik}), && i\in I,\ k\in K, \label{eq:skill}\\
+    & \sum_{i\in I} x_i \le g, \qquad \sum_{i\in I} y_{ik} \le q, && k\in K, \label{eq:capacity}\\
+    & x_i, y_{ik}, z_{ijk}\in\{0,1\},\quad c_{ik}\ge 0. \notag
+\end{align}
+Objective~\eqref{eq:f1} sums fixed, service, travel and outsourcing costs. Objective~\eqref{eq:f2} rewards familiarity and skill matching; because $0\le s_k-r_i\le E$, each served patient contributes between $0$ and $2$. Constraint~\eqref{eq:vip} prevents outsourcing VIP patients, the next three constraints link assignment and routing and allow one route per caregiver, the two big-$M$ constraints propagate service start times along routes, \eqref{eq:tw} imposes hard time windows, \eqref{eq:skill} imposes the skill rule and \eqref{eq:capacity} the centre capacity and caregiver workload. Every ordinary patient that is not served is outsourced, so $1-x_i$ also indicates outsourcing.
+
+The model differs from Ma et al.~\cite{ma2025} in three respects: the second objective is preference satisfaction instead of total tardiness, time windows are hard instead of penalised through tardiness, and skill over-qualification is bounded by $E$.
+
+\section{Structural Properties}\label{sec:properties}
+
+A solution is represented by the visiting sequence $R_k$ of every caregiver and the set $O\subseteq I_2$ of outsourced patients. For a route $R_k$ let $\tau(R_k)$ denote its travel time, including the return to the centre. All results below are analytical properties of model~\eqref{eq:f1}--\eqref{eq:capacity}.
+
+\begin{proposition}[Separable objectives]\label{prop:separable}
+For any feasible solution,
+\begin{equation}
+    F_1 = \sum_{k: R_k\ne\emptyset}\Big(f_k + w\,\tau(R_k) + b\,s_k\sum_{i\in R_k}\frac{a_i}{r_i}\Big) + \sum_{i\in O} l_i,
+    \qquad
+    F_2 = \sum_{k\in K}\sum_{i\in R_k}\sigma_{ik}.
+    \label{eq:separable}
+\end{equation}
+In particular, $F_2$ does not depend on the visiting order, and the visiting order affects $F_1$ only through $\tau(R_k)$.
+\end{proposition}
+
+\begin{proof}
+Since $u_{ik}v_{ik}=(r_i/s_k)(s_k/r_i)^2=s_k/r_i$, the service cost of patient $i$ served by $k$ equals $b\,a_i s_k/r_i$. Substituting the route representation into~\eqref{eq:f1} and~\eqref{eq:f2} gives~\eqref{eq:separable}. Neither the service-cost term nor $\sigma_{ik}$ involves the sequence.
+\end{proof}
+
+Proposition~\ref{prop:separable} has two immediate consequences. First, any re-sequencing of a route that keeps all time windows feasible and shortens $\tau(R_k)$ yields a solution that Pareto-dominates the original one. Second, waiting time and lateness do not appear in either objective; they only matter through feasibility.
+
+\begin{remark}[Knowledge of QMEA-K under a satisfaction objective]
+Properties~1--3 of Ma et al.~\cite{ma2025} identify situations in which swapping the last two patients of a route reduces waiting time or tardiness. In the present model such a swap leaves $F_2$ unchanged and changes $F_1$ by $w(t_{pj}+t_{ji}+t_{i0}-t_{pi}-t_{ij}-t_{j0})$, where $p$ is the preceding node; the conditions of Properties~1--3 do not determine the sign of this quantity, so the corresponding local searches are not guaranteed to improve either objective. Property~4 exchanges a served ordinary patient $i$ with an outsourced ordinary patient $j$ with $r_i<r_j$; by Proposition~\ref{prop:skill-exchange} below, the skill component of $F_2$ then decreases by $(r_j-r_i)/E>0$, so the move typically trades satisfaction for cost rather than producing a dominating solution.
+\end{remark}
+
+The next proposition gives the exact change of both objectives for the three assignment moves used by the proposed local search. Let $p$ and $n$ denote the predecessor and successor of patient $i$ in its route ($0$ for the centre), $\delta^{-}_i=t_{pn}-t_{pi}-t_{in}$ the travel change of removing $i$, and $\delta^{+}_{i}(p',n')=t_{p'i}+t_{in'}-t_{p'n'}$ the travel change of inserting $i$ between $p'$ and $n'$.
+
+\begin{proposition}[Exact bi-objective change of assignment moves]\label{prop:skill-exchange}
+Assume the moves below preserve feasibility. Then:
+\begin{enumerate}
+    \item \emph{Relocation} of patient $i$ from caregiver $k$ to position $(p',n')$ of caregiver $k'\ne k$ changes the objectives by
+    \begin{align*}
+        \Delta F_1 &= w\big(\delta^{-}_i+\delta^{+}_i(p',n')\big) + b\,\frac{a_i}{r_i}(s_{k'}-s_k) + f_{k'}\mathbb{1}[R_{k'}=\emptyset] - f_k\mathbb{1}[R_k=\{i\}],\\
+        \Delta F_2 &= p_{ik'}-p_{ik} + \frac{s_{k'}-s_k}{E}.
+    \end{align*}
+    \item \emph{Exchange} of a served ordinary patient $i$ (caregiver $k$) with an outsourced patient $j$ at the same position changes the objectives by
+    \begin{align*}
+        \Delta F_1 &= w\big(t_{pj}+t_{jn}-t_{pi}-t_{in}\big) + b\,s_k\Big(\frac{a_j}{r_j}-\frac{a_i}{r_i}\Big) + l_i - l_j,\\
+        \Delta F_2 &= p_{jk}-p_{ik} + \frac{r_i-r_j}{E}.
+    \end{align*}
+    \item \emph{Caregiver exchange} between the routes of caregivers $k$ and $k'$ (sequences unchanged) changes the objectives by
+    \begin{align*}
+        \Delta F_1 &= b\,(s_{k'}-s_k)\Big(\sum_{i\in R_k}\frac{a_i}{r_i}-\sum_{i\in R_{k'}}\frac{a_i}{r_i}\Big) + (f_{k'}-f_k)\big(\mathbb{1}[R_{k'}=\emptyset]-\mathbb{1}[R_k=\emptyset]\big),\\
+        \Delta F_2 &= \sum_{i\in R_k}(p_{ik'}-p_{ik}) + \sum_{i\in R_{k'}}(p_{ik}-p_{ik'}) + \frac{(s_{k'}-s_k)(|R_k|-|R_{k'}|)}{E}.
+    \end{align*}
+\end{enumerate}
+A move produces a solution that Pareto-dominates the current one if and only if $\Delta F_1\le 0$, $\Delta F_2\ge 0$ and at least one inequality is strict.
+\end{proposition}
+
+\begin{proof}
+Each expression follows from~\eqref{eq:separable} by subtracting the terms that change. For the exchange, $l_i$ is added and $l_j$ removed because $i$ becomes outsourced and $j$ is served. For the caregiver exchange the travel times are unchanged because the sequences are unchanged; a fixed cost changes only when one of the two routes is empty. The dominance statement is the definition of Pareto dominance for $(\min F_1,\max F_2)$.
+\end{proof}
+
+\begin{remark}[Skill upgrades as a linear trade-off]
+Moving patient $i$ to a caregiver with a higher grade, other things equal, raises satisfaction by $(s_{k'}-s_k)/E$ and service cost by $b\,a_i(s_{k'}-s_k)/r_i$, that is, at a constant price of $b\,a_iE/r_i$ per unit of satisfaction. Cheap satisfaction comes from patients with short service times and high requirements, and from familiarity, which is free in cost terms. This structure is what the satisfaction-aware local search exploits.
+\end{remark}
+
+\section{Multi-Day Extension with Endogenous Familiarity}\label{sec:multiday}
+
+\subsection{Model}\label{sec:md-model}
+
+Care is now planned over a horizon $D=\{1,\dots,|D|\}$ of days. Patient $i$ has a set $V_i$ of visits; visit $v$ takes place on day $d(v)$, has the hard time window $[e_v,L_v]$ and the standard service time $a_v$, and requires the skill grade $r_i$ of its patient $\pi(v)=i$. Let $V=\bigcup_i V_i$ and $V^d=\{v\in V:d(v)=d\}$. On day $d$ caregiver $k$ either does not work or works in the shift $[\alpha_{kd},\beta_{kd}]$: a route leaves the centre at $\alpha_{kd}$, serves at most $q$ visits and returns by $\beta_{kd}$; the fixed cost $f_k$ is incurred for every day on which the caregiver performs a route. Outsourcing is decided per patient for the whole horizon, which is how referrals to third-party providers work in practice, at cost $l_i=\theta r_i|V_i|$ for an ordinary patient, and at most $g$ patients are kept in the centre's caseload. Familiarity is endogenous. Let $p^0_{ik}\in\{0,1\}$ indicate that patient $i$ knew caregiver $k$ before the horizon. Visit $v$ served by caregiver $k$ earns familiarity $\varphi_{vk}=1$ if $p^0_{\pi(v)k}=1$ or if $k$ served patient $\pi(v)$ on an earlier day, and $\varphi_{vk}=0$ otherwise.
+
+With binary variables $x_i$ (patient kept), $y_{vk}$ (visit $v$ served by $k$) and $z_{uvk}$ (caregiver $k$ travels from $u$ to $v$, both on the same day or the centre), start times $c_{vk}\ge 0$ and familiarity credits $h_{vk}\in[0,1]$, the objectives are
+\begin{align}
+    \min\ F_1 &= \sum_{d\in D}\sum_{k\in K}\sum_{v\in V^d} f_k z_{0vk} + \sum_{v\in V}\sum_{k\in K} b\,\frac{a_v s_k}{r_{\pi(v)}}\, y_{vk}
+        + w\sum_{k\in K}\sum_{(u,v)} t_{\pi(u)\pi(v)} z_{uvk} + \sum_{i\in I_2} l_i(1-x_i), \label{eq:md-f1}\\
+    \max\ F_2 &= \sum_{v\in V}\sum_{k\in K}\Big(\frac{s_k-r_{\pi(v)}}{E}\,y_{vk} + h_{vk}\Big), \label{eq:md-f2}
+\end{align}
+where travel times are between the patients' homes and $\pi(0)=0$. The constraints of Section~\ref{sec:model} hold for every day with visits in place of patients (flow conservation, at most one route per caregiver and day, time propagation, hard windows, skill rule, at most $q$ visits per caregiver and day), together with
+\begin{align}
+    & \sum_{k\in K} y_{vk} = x_{\pi(v)}, && v\in V, \label{eq:md-keep}\\
+    & c_{vk} \ge \alpha_{k d(v)} + t_{0\pi(v)} - M(1-z_{0vk}), && v\in V,\ k\in K, \\
+    & c_{vk} + u_{\pi(v)k}a_v + t_{\pi(v)0} \le \beta_{k d(v)} + M(1-z_{v0k}), && v\in V,\ k\in K, \\
+    & h_{vk} \le y_{vk},\qquad h_{vk} \le p^0_{\pi(v)k} + \sum_{u\in V_{\pi(v)}:\, d(u)<d(v)} y_{uk}, && v\in V,\ k\in K, \label{eq:md-fam}\\
+    & \sum_{i\in I} x_i \le g,\qquad x_i = 1,\ i\in I_1. \notag
+\end{align}
+Constraint~\eqref{eq:md-keep} serves either all or none of a patient's visits, and~\eqref{eq:md-fam} lets a visit earn familiarity only if its caregiver is familiar to the patient initially or through a visit on an earlier day. Because~\eqref{eq:md-f2} is maximised, $h_{vk}$ takes the largest value allowed by~\eqref{eq:md-fam}, which is binary.
+
+\subsection{Structural properties}\label{sec:md-properties}
+
+\begin{proposition}[Reduction to the single-day model]\label{prop:reduction}
+If $|D|=1$, every patient has one visit, $\alpha_{k1}=0$, $\beta_{k1}=\infty$ and $\theta r_i=l_i$, then~\eqref{eq:md-f1}--\eqref{eq:md-fam} coincide with the single-day model of Section~\ref{sec:model}.
+\end{proposition}
+
+\begin{proof}
+With one day there is no earlier day, so~\eqref{eq:md-fam} reduces to $h_{vk}\le\min(y_{vk},p^0_{\pi(v)k})$ and $F_2$ to~\eqref{eq:f2} with $p_{ik}=p^0_{ik}$; the remaining terms and constraints coincide term by term.
+\end{proof}
+
+Proposition~\ref{prop:separable} carries over day by day: satisfaction depends only on the assignment of visits to caregivers, and for a fixed assignment the problem decomposes into independent single-day routing problems. The familiarity term, however, is no longer additive over visits.
+
+\begin{proposition}[First encounters]\label{prop:first-encounter}
+For a kept patient $i$ and an assignment $\kappa(v)$ of its visits to caregivers, call visit $v$ a first encounter if $p^0_{i\kappa(v)}=0$ and $\kappa(u)\ne\kappa(v)$ for every $u\in V_i$ with $d(u)<d(v)$. Then the familiarity part of the satisfaction of patient $i$ equals $|V_i|$ minus the number of first encounters. If the visits of $i$ take place on distinct days, assigning all of them to one caregiver maximises this quantity; the maximum is $|V_i|$ if that caregiver is initially familiar and $|V_i|-1$ otherwise.
+\end{proposition}
+
+\begin{proof}
+By definition $\varphi_{v\kappa(v)}=1$ exactly when $v$ is not a first encounter, so the familiarity of patient $i$ is $|V_i|$ minus the number of first encounters. The earliest visit of $i$ is a first encounter unless its caregiver is initially familiar, so every assignment has at least one first encounter when no assigned caregiver is initially familiar; a single caregiver attains this bound, and a single initially familiar caregiver attains zero first encounters.
+\end{proof}
+
+Proposition~\ref{prop:first-encounter} makes the continuity trade-off explicit: every caregiver change costs one unit of satisfaction at the first visit of the new caregiver, which must be weighed against the routing and service-cost savings of the change. It also yields exact bi-objective changes of assignment moves in the multi-day model: relative to Proposition~\ref{prop:skill-exchange}, the familiarity part of $\Delta F_2$ is replaced by the change in the number of first encounters of the affected patients, which can be computed in $O(|V_i|)$ per patient.
+
+\section{The QMEA-SK Algorithm}\label{sec:algorithm}
+
+QMEA-SK keeps the architecture of QMEA-K~\cite{ma2025}: a population evolves under a dominance-based or a decomposition-based framework selected by Q-learning, and an external archive of non-dominated solutions is refined by mutation and knowledge-based local search. It replaces the components that depend on the tardiness objective and adds three components, C1--C3, motivated by Section~\ref{sec:properties}. Table~\ref{tab:pseudocode} summarises one run.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Outline of QMEA-SK. Components that differ from QMEA-K are marked C1--C3.}
+\label{tab:pseudocode}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Step & Operation \\
+\midrule
+1 & Build $N$ solutions with H1, H2 and random insertion; draw a preference $\lambda\in[0,1]$ for each (C1). \\
+2 & Initialise the framework and operator Q-tables (C3) and the external archive $\mathcal{A}$. \\
+3 & \textbf{while} fewer than $\mathrm{FE}_{\max}$ fitness evaluations have been used \textbf{do} \\
+4 & \quad Select the dominance- or decomposition-based framework by $\varepsilon$-greedy Q-learning. \\
+5 & \quad Create $N$ offspring: crossover, one mutation chosen by the operator Q-table (C3), repair (C1). \\
+6 & \quad Select the next population; reward the framework with 10 if the HV of the first front increased. \\
+7 & \quad Update $\mathcal{A}$; with probability $\alpha_A$, create $\beta_A$ mutants of each archive member. \\
+8 & \quad If a mutant dominates its parent, apply one SK-LS operator (C2) and keep the better solution. \\
+9 & \textbf{end while}; return all feasible non-dominated solutions evaluated during the run. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Representation, evaluation and constraint handling}\label{sec:representation}
+
+A solution consists of one visiting sequence per caregiver and the list of outsourced ordinary patients. Objectives are evaluated exactly as in the MIP. Constraint violation is measured by the number of violated skill, workload, capacity and VIP constraints plus total lateness in hours, and solutions are compared by constrained domination: a feasible solution dominates an infeasible one, infeasible solutions are ranked by violation, and feasible ones by Pareto dominance~\cite{deb2002}. After every variation a repair procedure restores feasibility: patients that violate skill or workload rules or make a route late are removed, the capacity $g$ is restored by outsourcing ordinary patients, and every patient that is neither routed nor deliberately outsourced is re-inserted at its best feasible position. Insertion feasibility is checked in constant time with forward time slacks~\cite{savelsbergh1992}. A VIP patient without a feasible position is inserted at the position of least lateness, so the solution remains infeasible and is penalised by constrained domination.
+
+\subsection{Population evolution and Q-learning (as in QMEA-K)}\label{sec:framework}
+
+The initial heuristics follow Ma et al.~\cite{ma2025}. H1 outsources a random subset of ordinary patients, sorts the remaining patients by skill requirement, splits them into consecutive groups of at most $q$ patients and assigns each group the least qualified unused caregiver whose grade covers the highest requirement in the group; patients that this caregiver may not serve are left to the repair. H2 sorts patients by release time with familiar patients first and splits them into $\lceil g/q\rceil$ groups. The dominance-based framework is NSGA-II: binary tournament on rank and crowding distance, crossover, mutation and elitist selection~\cite{deb2002}. The decomposition-based framework is MOEA/D~\cite{zhang2007} with $N$ uniformly spread weight vectors, $T$ neighbours, a representative-assignment step, normalised Tchebycheff aggregation and replacement of at most two neighbours. The crossover copies a random subset of the routes of the first parent, fills the remaining caregivers with the routes of the second parent without already placed patients, inherits the outsourcing list of one parent and re-inserts every missing patient through the repair. The framework is chosen by $\varepsilon$-greedy Q-learning~\cite{watkins1992} with two states (the hypervolume (HV) of the first front improved in the last iteration or not), reward 10 for an improvement and 0 otherwise, learning rate 0.1, discount 0.9 and $\varepsilon=0.1$.
+
+\subsection{C1: Preference-guided repair}\label{sec:c1}
+
+In a neutral repair every missing patient is inserted at its cheapest feasible position and outsourcing is decided only by the operators. QMEA-SK instead gives every individual a preference $\lambda\in[0,1]$ and repairs it towards the corresponding region of the front. Let $\bar c$ and $\bar s$ be fixed scales of the two objectives (we use an upper bound on cost and the sum over patients of the largest attainable $\sigma_{ik}$) and consider the scalarisation $g_\lambda=(1-\lambda)F_1/\bar c-\lambda F_2/\bar s$, which is the weighted sum associated with the decomposition weight vector $(1-\lambda,\lambda)$.
+
+\begin{proposition}[Insertion criterion]\label{prop:insertion}
+Let $\Delta^{\mathrm{ins}}_{ik}$ be the increase of $F_1$ when ordinary patient $i$ is inserted at a given feasible position of caregiver $k$, and let $0\le\lambda<1$. Serving $i$ at that position instead of outsourcing it does not increase $g_\lambda$ if and only if
+\begin{equation}
+    \Delta^{\mathrm{ins}}_{ik} - \rho(\lambda)\,\sigma_{ik} \le l_i, \qquad \rho(\lambda)=\frac{\lambda}{1-\lambda}\,\frac{\bar c}{\bar s}.
+    \label{eq:insertion}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Serving $i$ changes $(F_1,F_2)$ by $(\Delta^{\mathrm{ins}}_{ik},\sigma_{ik})$ and outsourcing it by $(l_i,0)$. Hence serving is not worse for $g_\lambda$ if and only if $(1-\lambda)\Delta^{\mathrm{ins}}_{ik}/\bar c-\lambda\sigma_{ik}/\bar s\le(1-\lambda)l_i/\bar c$. Multiplying by $\bar c/(1-\lambda)>0$ gives~\eqref{eq:insertion}.
+\end{proof}
+
+The repair therefore chooses, for each missing patient, the position minimising $\Delta^{\mathrm{ins}}_{ik}-\rho(\lambda)\sigma_{ik}$ and outsources an ordinary patient when~\eqref{eq:insertion} fails. With $\lambda=0$ it is a cheapest-insertion repair that also outsources patients whose service is more expensive than outsourcing; as $\lambda$ grows it prefers familiar and better-matched caregivers. Offspring inherit $\lambda$ from a parent with probability 0.8 and draw a new value otherwise; in the decomposition framework the offspring of subproblem $j$ uses the satisfaction weight of that subproblem, and archive mutants perturb the parent's $\lambda$ by a Gaussian step with standard deviation 0.1.
+
+\subsection{C2: Satisfaction-aware knowledge-based local search (SK-LS)}\label{sec:c2}
+
+SK-LS replaces KLS1--4 of QMEA-K. It consists of four operators, each of which applies a move only when Propositions~\ref{prop:separable} and~\ref{prop:skill-exchange} guarantee that the result dominates the current solution:
+\begin{enumerate}
+    \item SK1 (re-sequencing): 2-opt and or-opt moves inside a route that keep all time windows feasible and shorten the route. By Proposition~\ref{prop:separable} they reduce $F_1$ and leave $F_2$ unchanged.
+    \item SK2 (relocation): move a patient to another caregiver at the position with the best exact change, if that change is dominance-improving.
+    \item SK3 (outsourcing moves): bring an outsourced patient back when its cheapest insertion costs less than $l_j$ (satisfaction cannot decrease since $\sigma_{jk}\ge 0$), or exchange a served ordinary patient with an outsourced one when the exact change is dominance-improving.
+    \item SK4 (caregiver exchange): exchange the caregivers of two routes, or move a route to an idle caregiver, when the exact change is dominance-improving and both routes stay time-feasible.
+\end{enumerate}
+One operator is drawn at random per call, as in QMEA-K, and applies at most a few improving moves. Each applied move is charged one fitness evaluation, so local search consumes the same budget as any other evaluation.
+
+\subsection{C3: Operator-level Q-learning over an extended operator pool}\label{sec:c3}
+
+QMEA-K uses four mutations: M1 swaps two patients in a route, M2 moves a patient within a route, M3 swaps two patients of different routes and M4 exchanges a served ordinary patient with an outsourced one. None of them changes the number of outsourced patients, which in QMEA-K changes only through initialisation and crossover. QMEA-SK adds M5 (outsource a served ordinary patient), M6 (recall an outsourced patient, which the repair re-inserts according to C1), M7 (remove a random segment of a route) and M8 (remove a seed patient and the patients most related to it in space and time across routes). The operator is selected by a second, operator-level Q-table with two states (the previous variation succeeded or not), reward 1 if the offspring dominates a parent, 0.5 if it enters the non-dominated set of all evaluated solutions and 0 otherwise, learning rate 0.1, discount 0.8 and $\varepsilon=0.15$. Combined with the framework-level Q-learning of QMEA-K, the search is controlled by Q-learning at two levels.
+
+\subsection{Adaptation to the multi-day model}\label{sec:md-algorithm}
+
+The algorithmic framework is unchanged; only the solution representation and the operators are adapted, and every competitor uses the same adapted operators.
+\begin{enumerate}
+    \item \emph{Representation and evaluation.} A solution holds one route per caregiver and day and the list of outsourced patients. Evaluation processes the days in order and updates, after each day, the set of caregivers each patient knows. A patient served on some but not all of its days counts as a constraint violation.
+    \item \emph{Repair.} Missing visits are re-inserted patient by patient and, within a patient, in day order, so that the familiarity created by an earlier visit is visible when the later visits are inserted. The preference-guided score of C1 uses the current familiarity, $\Delta^{\mathrm{ins}}_{vk}-\rho(\lambda)\big((s_k-r_i)/E+\varphi_{vk}\big)$, and an ordinary patient that is not yet in the plan is outsourced when the sum of the scores of its visits exceeds $l_i$ or when one of its visits cannot be inserted.
+    \item \emph{Initial heuristics and crossover.} H1 and H2 sort the kept patients as in the single-day heuristics, split them into $|K|$ consecutive groups, give each group a primary caregiver whose grade covers the group's highest requirement, and place all of the patient's visits in that caregiver's daily routes, which yields continuity-friendly starting solutions. The crossover exchanges whole weekly schedules of caregivers rather than single routes, so that patient--caregiver relationships are inherited across days.
+    \item \emph{Mutations.} M1--M3 and M7--M8 act on one random day; M4--M6 act on patients (the whole horizon). The pool of QMEA-SK gains M9, which removes all visits of one patient so that the day-ordered repair re-assigns them, typically to one caregiver.
+    \item \emph{Knowledge-based local search.} SK1 re-sequences daily routes, SK2 relocates a visit to another caregiver on the same day, SK3 recalls an outsourced patient whose visits can all be inserted at a cost below $l_i$, and SK4 exchanges the caregivers of two routes on one day. SK5 is new: it moves the visits of a patient to the caregiver that serves most of them, which by Proposition~\ref{prop:first-encounter} removes first encounters. As in the single-day case, a move is applied only if its exact bi-objective change, evaluated without side effects, is dominance-improving, and every applied move is charged one fitness evaluation.
+\end{enumerate}
+The budget is $1200|V|$ fitness evaluations, that is, 1200 per visit.
+
+\section{Experimental Design}\label{sec:experiments}
+
+\subsection{Instances}\label{sec:instances}
+
+Table~\ref{tab:instances} lists the nine test instances. S10, S15 and S20 are small instances with three caregivers. M40, M60 and L80 have 40 to 80 patients and 6 to 15 caregivers. Patients are located in five districts of Ho Chi Minh City around a centre in District~1, and travel times are proportional to scaled Euclidean distances ($t_{ij}=5d_{ij}$ minutes, at most 50 minutes). In all instances $b=0.5$, $w=1$, $f_k=2s_k$, $l_i=50r_i$ for ordinary patients, $E=2$ and skill grades are in $\{1,2,3\}$. In the original L80 data two ordinary patients had time windows that close before they open, a data-entry error; we set $L_i=e_i+87$ for these two patients, where 87 minutes is the median window width of the other 78 patients rounded up. To test larger sizes, G100, G150 and G200 were generated with the same spatial design: patients are scattered around the five district centres in proportions 50/15/10/15/10, release times, time-window widths, service times and skill requirements are resampled from the pooled empirical distributions of M40, M60 and L80 (excluding the two erroneous records), $p_{ik}$ is Bernoulli with probability $1/3$, one quarter of the patients are VIP, $|K|=\mathrm{round}(|I|/5.3)$, $q=8$ and $g=|I|-\mathrm{round}(0.06|I|)$. Two further instances generated in the same way, T60 and T120, were used only for tuning (Section~\ref{sec:settings}) and are not part of the comparison.
+
+\maybeinput{instances_sd}
+
+The multi-day instances (Table~\ref{tab:instances-md}) add a weekly visit pattern to the single-day instances: over $|D|=5$ days (three days for the small instances D-S8 and D-S10), VIP patients are visited on three to five days and ordinary patients on one to five days, chosen at random; each visit keeps the patient's window width and service time, with the window shifted by a uniform offset in $[-30,30]$ minutes. The single-day familiarity $p_{ik}$ becomes the history $p^0_{ik}$, caregivers work every day without a shift limit, $\theta=50$, and $q$ and $g$ are those of the underlying instance. D-S8 consists of the first eight patients of S10. D-T60, built from T60, is used only for tuning.
+
+\maybeinput{instances_md}
+
+\textbf{Real data.} The case study uses the open data of Polnik et al.~\cite{polnik2018}, which were used in~\cite{polnik2021}: anonymised visits, carer availability and road travel times of a home care provider in one district of a major UK city in October 2017, with 236 service users and on average 486 visits and 58 carers per day. Instances GLA-20 and GLA-40 cover the first week (2 to 8 October 2017) and the 20 and 40 users nearest to the district's medoid location, which serves as the centre because the data contain no depot; they have 256 and 538 visits. Visits that need two carers are not part of our model and are removed; none of the selected users required them. The data give a preferred start time per visit, and we use this time $\pm 60$ minutes as the window. The caregivers are the $\mathrm{round}(58|I|/236)$ carers with the most available hours in the week, and a caregiver's shift on a day runs from the start of the first to the end of the last availability slot. Skill requirements (1 or 2 with equal probability, 3 for users who needed two carers), grades (cycling through 3, 1, 2), VIP status (25\% of the users) and the history $p^0$ (empty, so that all familiarity is learned within the week) are not in the data and are generated; $q=12$ and $g=|I|-\mathrm{round}(0.06|I|)$.
+
+\subsection{Compared algorithms and settings}\label{sec:settings}
+
+QMEA-SK is compared with NSGA-II~\cite{deb2002}, MOEA/D~\cite{zhang2007}, SPEA2~\cite{zitzler2001}, the multi-objective artificial bee colony IMOABC~\cite{yang2021} and the Q-learning-based MOEA QMOEA~\cite{qi2022}, the two further competitors used by Ma et al.~\cite{ma2025}, a multi-objective adaptive large neighbourhood search (MO-ALNS) and QMEA-K~\cite{ma2025}. All algorithms are implemented in one code base and share the representation, the exact evaluation, the repair procedure, the initial heuristics and the stopping rule of $1200|I|$ fitness evaluations ($1200|V|$ in the multi-day model), the budget used by Ma et al.~\cite{ma2025}. Every evaluation counts, including those performed inside local search. The population-based methods use the same crossover and the four QMEA-K mutations with the neutral repair, so that differences among them come from the search framework. IMOABC has employed, onlooker and scout phases: a food source is perturbed by one mutation, onlookers select sources by roulette on the non-domination rank, and a source that has not improved for \emph{limit} trials is replaced by a random solution. QMOEA is NSGA-II in which, with probability equal to the local-search rate, an offspring undergoes a Pareto local search whose move type is selected by Q-learning. MO-ALNS follows Ropke and Pisinger~\cite{ropke2006}: four destroy operators (random, worst-cost, related and route removal, removing up to 30\% of the patients or of a day's visits; in the multi-day model also the removal of all visits of one to three patients), the preference-guided repair with $\lambda$ equal to a random weight, 0 or 1, adaptive weights updated every 100 iterations with scores 33/9/13 and reaction factor 0.1, simulated-annealing acceptance on a randomly weighted normalised objective, and an unbounded non-dominated archive from which the search restarts with probability 0.5 at the end of each segment.
+
+\textbf{Tuning.} All eight algorithms, QMEA-SK included, were tuned by the same Taguchi design~\cite{ma2025} on the tuning instances T60, T120 and D-T60, which are not used in the comparison. Each algorithm has two to four parameters with four levels each (Table~\ref{tab:taguchi}): population size and mutation probability for NSGA-II and SPEA2, together with the neighbourhood size for MOEA/D, population size and limit for IMOABC, population size and local-search rate for QMOEA, segment length and reaction factor for MO-ALNS, and population size, $\alpha_A$, $\beta_A$ and either the neighbourhood size (QMEA-K) or the exploration rate $\varepsilon$ of both Q-tables (QMEA-SK). The 16 configurations of the L16 orthogonal array were each run five times per tuning instance, and the configuration with the highest mean HV ratio was selected; the levels include the values reported by Ma et al.~\cite{ma2025}, and the selected values are listed in Appendix~\ref{sec:appendix-taguchi}. The QMEA-SK design doubles as its sensitivity analysis (Section~\ref{sec:results-sensitivity}). Before this, the structural design of QMEA-SK was fixed on T60 and T120 (Appendix~\ref{sec:appendix-tuning}): the normalised preference scale of Proposition~\ref{prop:insertion} was preferred to a fixed scale, the related-removal operator M8 was added, and an additional intensification of the extreme archive solutions was tested and rejected. No parameter was tuned on the test instances. Each algorithm was run 20 times per instance with the same 20 random seeds.
+
+\subsection{Performance indicators and statistical tests}\label{sec:indicators}
+
+The output of a run is the set of feasible non-dominated solutions evaluated during the run. For S10, S15 and S20 the reference front $R$ is the exact Pareto front. By Proposition~\ref{prop:separable}, a Pareto-optimal plan can be assembled from the minimum-travel time-feasible route of each (caregiver, patient subset) pair. We generate these routes by label-setting dynamic programming with (departure time, travel time) dominance (158{,}888 routes for S20). Because the small instances have three caregivers and a non-binding capacity ($g=|I|$), and satisfaction takes values on a grid of $0.5$, the front can then be computed exactly without a MIP solver: the routes of the two caregivers with fewer routes are paired explicitly, and for the third caregiver a sum-over-subsets table gives, for every set of available ordinary patients and every satisfaction level, the cheapest route. For S10 and S15 we confirmed the result with two further exact methods, complete enumeration of all visiting orders combined by dynamic programming over disjoint patient subsets, and an $\varepsilon$-constraint set-partitioning model over the routes solved to zero optimality gap with HiGHS; all three methods produced identical fronts. Every exact point was re-validated against the model constraints. For the multi-day instances D-S8 and D-S10 the exact front is obtained by an $\varepsilon$-constraint set-partitioning model whose columns are the minimum-travel feasible routes of every caregiver, day and visit subset, with the familiarity credits of~\eqref{eq:md-fam} as additional variables, solved to zero gap with HiGHS (312 and 524 columns). As a consistency check, this model reproduces the single-day exact front of S10 when applied to S10 as a one-day instance (Proposition~\ref{prop:reduction}). For the other instances $R$ is the non-dominated union of all runs of all algorithms. Objectives are normalised with the ideal and nadir points of $R$.
+
+We report the HV ratio $\mathrm{HV}(A)/\mathrm{HV}(R)$ with reference point $(1.1,1.1)$ in the normalised space~\cite{zitzler1999}, which measures convergence and spread together, and the modified inverted generational distance IGD$^+$~\cite{ishibuchi2015}, which is weakly Pareto-compliant. For the small instances we also report the share of reference points found and the gaps to the two extreme points. Per instance, each competitor is compared with QMEA-SK by the two-sided Mann--Whitney $U$ test at the 5\% level. Across instances, algorithms are ranked by the Friedman test on the mean HV ratio, and QMEA-SK is compared with each competitor by the Wilcoxon signed-rank test with Holm's correction~\cite{derrac2011,holm1979}.
+
+All algorithms are implemented in Python~3.13 and run single-threaded; independent runs were executed in parallel on a workstation with Intel Xeon Silver 4516Y+ processors (48 cores and 96 threads in total) and 256~GB of memory running Windows~11 and Python~3.13, with up to 95 runs at a time. The code, the instances and all raw results are provided as supplementary material.
+
+\section{Results}\label{sec:results}
+
+All numbers in this section are numerical results of the experiments described in Section~\ref{sec:experiments}; analytical statements refer to Sections~\ref{sec:properties} and~\ref{sec:multiday}.
+
+\subsection{Small instances with exact Pareto fronts}\label{sec:results-small}
+
+Tables~\ref{tab:small-exact-sd} and~\ref{tab:small-exact-md} compare the algorithms with the exact fronts. QMEA-SK finds all 11 exact points of S10 in every run and 95.9\% of the 16 exact points of S20, against at most 82.5\% for the competitors (QMEA-K), and its mean gap to the maximum satisfaction on S20 is 0.29\%, against 0.86\% to 13.43\% for the others. On S15 MOEA/D finds more exact points (96.4\% against 87.3\%). On the multi-day instances QMEA-SK and QMOEA find the complete exact front of D-S8 in every run, and on D-S10 MO-ALNS finds slightly more exact points than QMEA-SK (90.0\% against 87.1\%). The minimum-cost point is reached by almost every algorithm in almost every run; the largest mean gap is 1.41\% (MO-ALNS on S20). The small instances thus separate the algorithms mainly at the high-satisfaction end of the front.
+
+\maybeinput{small_exact_sd}
+
+\maybeinput{small_exact_md}
+
+\subsection{Single-day comparison}\label{sec:results-sd}
+
+Figure~\ref{fig:pareto-fronts-sd} shows the fronts on three instances and Figure~\ref{fig:convergence-sd} the convergence of the HV ratio. Tables~\ref{tab:main-hv-sd} and~\ref{tab:main-igd-sd} report the indicators per instance. QMEA-SK has the highest mean HV ratio on S10, S20, L80, G100, G150 and G200, and its advantage grows with instance size: on G200 its HV ratio is 0.967, against 0.928 for MO-ALNS, the strongest competitor, and 0.722 to 0.867 for the population-based methods. It is not the best on every instance. On S15 MOEA/D is marginally and significantly better (HV ratio 1.000 against 0.999), and on M40 and M60 SPEA2 has the highest HV ratio (0.964 and 0.914 against 0.952 and 0.888), significantly so on M60; IGD$^+$ confirms these exceptions and adds NSGA-II on M60. Across the nine instances (Table~\ref{tab:main-ranks-sd}) QMEA-SK has the best average rank (1.89), ahead of MOEA/D (2.78), and the Friedman test rejects equal performance ($\chi^2=35.09$, $p<0.001$). After Holm's correction the pairwise differences are significant for MO-ALNS and IMOABC (adjusted $p=0.027$) but not at the 5\% level for the other competitors (adjusted $p$ between 0.059 and 0.098), because the advantage of QMEA-SK is concentrated on the larger instances. IMOABC is far behind on every instance: it perturbs each food source by a single mutation and never recombines solutions, and in this problem such moves rarely change the outsourcing decisions or the caregiver assignment. CPU times (Table~\ref{tab:runtime-sd}) are similar for all methods except IMOABC, which is faster, and SPEA2, which is slower because of its density estimation; on G200 QMEA-SK needs 261~s, against 134~s to 395~s for the others.
+
+\maybeinput{main_hv_sd}
+
+\maybeinput{main_igd_sd}
+
+\maybeinput{main_ranks_sd}
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{pareto-fronts-sd}
+    \caption{Non-dominated union of the fronts obtained in 20 runs by each algorithm on S20, L80 and G200 (cost against satisfaction). Open black circles on S20 mark the exact Pareto front.}
+    \label{fig:pareto-fronts-sd}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{convergence-sd}
+    \caption{Median HV ratio over 20 runs as a function of the fraction of the evaluation budget on M60, L80, G150 and G200. The HV ratio is computed with the final reference front of each instance.}
+    \label{fig:convergence-sd}
+\end{figure}
+
+\maybeinput{runtime_sd}
+
+\subsection{Multi-day comparison}\label{sec:results-md}
+
+Figures~\ref{fig:pareto-fronts-md} and~\ref{fig:convergence-md} show the fronts and the convergence on the multi-day instances. The differences are larger on the multi-day instances (Tables~\ref{tab:main-hv-md} and~\ref{tab:main-igd-md}). QMEA-SK has the highest, or tied highest, mean HV ratio and the lowest IGD$^+$ on all eight instances, including the two real-data instances, and from D-S10 on it is significantly better than every population-based competitor. MO-ALNS is the strongest competitor: it is statistically tied with QMEA-SK on D-S8 and D-S10 (HV ratio 0.992 against 0.996 on D-S10) but clearly behind on the larger instances (0.932 against 0.969 on D-G100), whereas the population-based methods fall to HV ratios between 0.559 and 0.700 on D-G100. The Friedman test rejects equal performance ($\chi^2=41.86$, $p<0.001$), with an average rank of 1.06 for QMEA-SK (Table~\ref{tab:main-ranks-md}). With eight instances the smallest attainable $p$-value of the Wilcoxon signed-rank test is 0.0078, which QMEA-SK attains against every competitor except QMOEA ($p=0.016$); after Holm's correction for seven comparisons all adjusted $p$-values equal 0.055, just above the 5\% level, although QMEA-SK is better on every instance. The operator-level Q-learning adapts to the multi-day structure: on the instances with at least 40 patients it selects the continuity mutation M9 in 23\% to 33\% of the mutations, more often than any other operator, followed by the related removal M8. QMEA-SK uses more CPU time than MO-ALNS on the large multi-day instances (931~s against 611~s on D-G100 and 2177~s against 1618~s on GLA-40, Table~\ref{tab:runtime-md}) because the exact move evaluations of SK-LS are not free, but it remains faster than NSGA-II and SPEA2.
+
+On the real-data instances the advantage of QMEA-SK is the largest observed. Its HV ratio is 0.981 on GLA-20 and 0.973 on GLA-40, against 0.935 and 0.903 for MO-ALNS and at most 0.903 and 0.784 for the population-based methods, and every competitor is significantly worse on both instances; IGD$^+$ is 0.010 and 0.014 for QMEA-SK, against 0.034 and 0.050 for MO-ALNS. On GLA-40 the operator-level Q-learning again selects the continuity mutation M9 (29\% of the mutations) and the related removal M8 (24\%) more often than any other operator.
+
+\maybeinput{main_hv_md}
+
+\maybeinput{main_igd_md}
+
+\maybeinput{main_ranks_md}
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{pareto-fronts-md}
+    \caption{Non-dominated union of the fronts obtained in 20 runs by each algorithm on D-S10, D-L80, D-G100 and the real-data instance GLA-40. Open black circles on D-S10 mark the exact Pareto front.}
+    \label{fig:pareto-fronts-md}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{convergence-md}
+    \caption{Median HV ratio over 20 runs as a function of the fraction of the evaluation budget on D-M40, D-M60, D-L80 and D-G100.}
+    \label{fig:convergence-md}
+\end{figure}
+
+\maybeinput{runtime_md}
+
+\subsection{Ablation study}\label{sec:results-ablation}
+
+Each ablated variant removes one component and keeps the tuned parameters of QMEA-SK; Figure~\ref{fig:ablation-convergence} shows their convergence on the multi-day instances. Removing the preference-guided repair (C1) is by far the most harmful change (Tables~\ref{tab:ablation-hv-sd} and~\ref{tab:ablation-hv-md}): QMEA-SK/-PR is significantly worse on seven of the nine single-day and seven of the eight multi-day instances, its HV ratio drops to 0.744 on G200, to 0.551 on D-G100 and to 0.747 on GLA-40, and it has the worst average rank on both instance sets (Tables~\ref{tab:ablation-ranks-sd} and~\ref{tab:ablation-ranks-md}; Holm-adjusted $p=0.012$ on the single-day and $p=0.023$ on the multi-day instances). The contributions of C2 and C3 are smaller and depend on the instance. Without SK-LS (QMEA-SK/-SK) the HV ratio is significantly lower on G150 and G200, never significantly lower on the multi-day instances, and significantly higher on M60 and D-S10; QMEA-SK and QMEA-SK/-SK have equal average ranks on the single-day instances and close ranks on the multi-day instances (1.50 against 1.88). Replacing operator-level Q-learning by uniform selection (QMEA-SK/-QO) lowers the HV ratio significantly on G150, D-M40, D-L80, D-G100 and GLA-40 and raises it on D-S10. The preference-guided repair is therefore the main source of the improvement over QMEA-K, operator-level Q-learning mainly helps on the large multi-day instances, and the dominance-guaranteeing local search adds little once the repair and the extended operator pool are in place, except on the largest single-day instances.
+
+\maybeinput{ablation_hv_sd}
+
+\maybeinput{ablation_hv_md}
+
+\maybeinput{ablation_ranks_sd}
+
+\maybeinput{ablation_ranks_md}
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{ablation-convergence-md}
+    \caption{Median HV ratio over 20 runs of QMEA-SK and its ablated variants on the multi-day instances, as a function of the fraction of the evaluation budget.}
+    \label{fig:ablation-convergence}
+\end{figure}
+
+\subsection{Sensitivity of QMEA-SK to its parameters}\label{sec:results-sensitivity}
+
+Figure~\ref{fig:sensitivity-qmeask} shows the main effects of the four QMEA-SK parameters in the Taguchi design, that is, the mean HV ratio over the four configurations that share each level. The response is flat: over all levels of all four parameters the mean HV ratio lies between 0.936 and 0.954. The population size has the largest effect (0.936 for $N=30$ against 0.949 to 0.954 for $N\ge 50$), whereas $\alpha_A$, $\beta_A$ and $\varepsilon$ change the mean HV ratio by at most 0.006. QMEA-SK is therefore robust to its parameters as long as the population is not too small. The selected configuration is $N=50$, $\alpha_A=0.2$, $\beta_A=10$ and $\varepsilon=0.1$ (Table~\ref{tab:taguchi}).
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{sensitivity-qmeask}
+    \caption{Main effects of the population size $N$, the archive parameters $\alpha_A$ and $\beta_A$ and the exploration rate $\varepsilon$ of both Q-tables on the mean HV ratio of QMEA-SK over the tuning instances T60, T120 and D-T60 (L16 design, five runs per configuration and instance).}
+    \label{fig:sensitivity-qmeask}
+\end{figure}
+
+\subsection{Value of modelling endogenous familiarity}\label{sec:results-continuity}
+
+To measure what is lost when familiarity is treated as fixed, QMEA-SK was run on D-M40, D-L80 and the real-data instance GLA-40, both with the model of Section~\ref{sec:multiday} and with a static model in which $\varphi_{vk}=p^0_{\pi(v)k}$, and the plans of the static model were re-evaluated under the endogenous model (Figure~\ref{fig:continuity-value}). Measured against the union of both fronts, the HV ratio of the static plans is 0.942 on D-M40 and 0.987 on D-L80, against 0.999 and 0.997 for the plans optimised with endogenous familiarity. For each static plan, the best endogenous plan with equal or lower cost has on average 2.0 (D-M40) and 3.6 (D-L80) more satisfaction points, and up to 5.5 and 22.5 more. The minimum cost is practically the same (5261.0 against 5264.9 on D-M40, 10532.5 against 10559.2 on D-L80), so the additional satisfaction comes at no extra cost. The endogenous plans assign fewer distinct caregivers to each kept patient (1.41 against 1.61 on D-M40 and 1.98 against 2.05 on D-L80, averaged over all Pareto plans) and a larger share of their visits is made by a familiar caregiver (90.2\% against 88.5\% and 95.0\% against 94.1\%). On these two instances, whose patients have a familiarity history, the effect is moderate, plausibly because the static model still rewards initial familiarity and because the initial heuristics already give each patient a primary caregiver; it is nevertheless systematic. On GLA-40 no history exists, so the static model sees no value in continuity at all, and the effect is large. The HV ratio of the static plans is 0.658, against 0.999 for the endogenous plans; at equal or lower cost they reach on average 116.6 fewer satisfaction points (at most 136.0), and their maximum satisfaction is 662.0 instead of 771.5. They spread each kept patient over 3.74 caregivers instead of 1.53, and only 56.9\% of their visits, against 83.6\%, are made by a familiar caregiver. The cheapest endogenous plan costs 0.4\% more than the cheapest static plan (8321.1 against 8289.0).
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{continuity-value}
+    \caption{Pareto fronts, evaluated under the endogenous-familiarity model, of plans optimised with endogenous familiarity and of plans optimised with static familiarity (union of ten QMEA-SK runs each).}
+    \label{fig:continuity-value}
+\end{figure}
+
+\subsection{Robustness to stochastic travel times}\label{sec:results-robustness}
+
+Travel times in Ho Chi Minh City vary considerably with traffic, while the models assume deterministic times. Every plan on the final QMEA-SK front of L80, G100, D-L80, D-G100 and GLA-40 was therefore replayed under 2000 scenarios in which each travel time is multiplied by an independent log-normal factor with mean one and coefficient of variation 0.1, 0.2 or 0.3; caregivers wait when early, and a visit is late if its service starts after $L_v$ (Figure~\ref{fig:robustness}). Deterministic plans are fragile. With a coefficient of variation of 0.2, the probability that every visit of a plan starts on time is on average 0.29 on L80, 0.17 on G100, 0.08 on D-L80, 0.09 on D-G100 and 0.26 on GLA-40, and a plan has on average 1.3 to 2.9 late visits. What drives lateness is route density: within every front, the expected number of late visits increases with the number of visits per route (correlation 0.22 to 0.86 at a coefficient of variation of 0.2). How satisfaction relates to robustness therefore depends on how satisfaction is obtained. On the generated instances, the most satisfying plans tie patients to fewer, over-qualified caregivers and use fewer routes (correlation between satisfaction and the number of routes $-0.67$ to $-0.80$), so their routes are denser and they have more late visits: the correlation between satisfaction and late visits is 0.46 to 0.84, and the most satisfying third of the plans has 1.4 to 2.8 times as many late visits as the least satisfying third. On the real-data instance GLA-40 the opposite holds. There the cheapest plans save fixed cost by packing the visits into fewer routes, the most satisfying plans use more routes (correlation 0.50), and the most satisfying third of the plans has fewer than a third of the late visits of the least satisfying third (0.65 against 2.29; correlation between satisfaction and late visits $-0.77$). A centre facing variable traffic should therefore add time buffers or plan with robust time windows, and should judge the robustness of a plan by the density of its routes rather than by its position on the front.
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{robustness}
+    \caption{Expected number of late visits of each Pareto plan of QMEA-SK on L80, G100, D-L80, D-G100 and the real-data instance GLA-40 under stochastic travel times with coefficients of variation 0.1, 0.2 and 0.3 (2000 scenarios per plan).}
+    \label{fig:robustness}
+\end{figure}
+
+\subsection{Managerial insights}\label{sec:insights}
+
+Figure~\ref{fig:insights} decomposes the Pareto solutions found by QMEA-SK on L80, and Figure~\ref{fig:insights-md} those found on D-L80. The mechanism behind the shape of the trade-off follows from Propositions~\ref{prop:skill-exchange} and~\ref{prop:first-encounter}.
+
+\textbf{Satisfaction is cheap at first.} Familiarity enters satisfaction at no service cost, so the cheapest gains come from assigning patients to caregivers they already know. On L80, moving from the minimum-cost plan (cost 3230.8, satisfaction 57.0) to satisfaction 77.0, half of the attainable range, raises cost by only 5.1\%. Almost all of this gain comes from familiarity: the share of visits by a familiar caregiver rises from 71\% to 93\%, while the mean skill gap $s_k-r_i$ stays below 0.2.
+
+\textbf{Then satisfaction must be bought with over-qualification.} Once familiar assignments are exhausted, further satisfaction requires more qualified caregivers, whose service cost rises linearly with the grade at the price $b\,a_iE/r_i$ per unit of satisfaction (Proposition~\ref{prop:skill-exchange}). On L80, reaching 90\% of the range (satisfaction 93.0) costs 32.1\% more than the cheapest plan and the maximum satisfaction (97.0) 47.9\% more; the mean skill gap rises to 0.61 and the service cost from 2373 to 3219, while the number of outsourced patients stays at five, the minimum imposed by the capacity. The knee of the front lies between satisfaction 77 and 87 (cost $+5.1\%$ and $+19.2\%$), a natural recommendation for a centre without a strict budget or service target.
+
+\textbf{Continuity over the week.} In the multi-day model each caregiver change costs one unit of satisfaction at its first visit (Proposition~\ref{prop:first-encounter}). On D-L80 the first quarter of the satisfaction range costs 3.6\% more than the cheapest plan and is obtained mainly through continuity: the share of familiar visits rises from 80\% to 92\% and the mean number of distinct caregivers per kept patient falls from 2.24 to 2.01. Beyond the middle of the range satisfaction is again bought with over-qualification: the mean skill gap rises from 0.33 to 0.94 and the cost of the most satisfying plan is 68.8\% above the cheapest one. On the real-data instance GLA-40 (Figure~\ref{fig:insights-gla}), where all familiarity has to be built within the week, continuity is even cheaper: the first quarter of the satisfaction range costs 2.4\% more than the cheapest plan, the mean number of caregivers per kept patient falls from 2.18 to 1.63 (1.45 at half of the range), and the share of familiar visits rises from 75\% to 83\%; the most satisfying plan costs 52.0\% more than the cheapest one.
+
+\textbf{Capacity and outsourcing price.} Figure~\ref{fig:sensitivity} shows the fronts of L80 for different centre capacities and outsourcing prices. The capacity hardly affects the cheapest plans (minimum cost 3219.1, 3148.7 and 3153.6 for $g=70$, 75 and 80) but matters at high satisfaction: reaching satisfaction 90 costs 4358.9 with $g=70$, 3972.1 with $g=75$ and 3695.9 with $g=80$. Extra capacity is thus worth paying for only by a centre that targets high service quality. The outsourcing price shifts the low-cost end of the front: with $l_i=30r_i$ the cheapest plan costs 2846.5 at satisfaction 43.5, against 3148.7 at satisfaction 53.0 with $l_i=50r_i$ and 3284.4 at satisfaction 58.0 with $l_i=70r_i$.
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{insights-L80}
+    \caption{Structure of the Pareto front found by QMEA-SK on L80 (one run). Left: cost components of each Pareto solution against its satisfaction. Right: number of outsourced patients and caregivers used (left axis), and mean skill gap $s_k-r_i$ and share of visits by a familiar caregiver (right axis).}
+    \label{fig:insights}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{insights-D-L80}
+    \caption{Structure of the Pareto front found by QMEA-SK on D-L80 (one run), as in Figure~\ref{fig:insights}, with the mean number of distinct caregivers per kept patient.}
+    \label{fig:insights-md}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{insights-GLA-40}
+    \caption{Structure of the Pareto front found by QMEA-SK on the real-data instance GLA-40 (one run), as in Figure~\ref{fig:insights-md}.}
+    \label{fig:insights-gla}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \maybegraphic{sensitivity-L80}
+    \caption{Pareto fronts of L80 (union of five QMEA-SK runs) for different centre capacities $g$ (left, base $g=75$) and outsourcing prices $l_i=\theta r_i$ (right, base $\theta=50$).}
+    \label{fig:sensitivity}
+\end{figure}
+
+\section{Conclusions}\label{sec:conclusion}
+
+This paper studied home health care routing and scheduling with patient classification and outsourcing for elderly patients, for whom the identity of the caregiver matters as much as punctuality. Two analytical results shape the solution method: satisfaction depends only on who serves whom, so every assignment move has an exact bi-objective change, and with endogenous familiarity the familiarity part of satisfaction equals the number of visits minus the number of first encounters. The knowledge built into QMEA-K for a tardiness objective does not exploit either property. QMEA-SK replaces it with a preference-guided repair, a dominance-guaranteeing local search and operator-level Q-learning. On generated single-day and multi-day instances with up to 200 patients and on two instances built from real home care data, against seven competitors tuned by the same protocol, QMEA-SK obtains the best average rank on both instance sets, and its advantage grows with instance size and is largest on the multi-day and real-data instances. The ablation study attributes most of the improvement to the preference-guided repair; operator-level Q-learning helps on the large multi-day instances, whereas the dominance-guaranteeing local search contributes little once the other components are in place, which suggests that exact move evaluation is more useful inside a repair than as a separate local search. Planning with endogenous familiarity yields more satisfaction at equal cost than planning with fixed familiarity: moderately when patients have a familiarity history, and by a wide margin on the real data, where none exists and a planner who ignores learning sees no value in continuity. The robustness of a plan to travel-time uncertainty is governed by the density of its routes, which rises with satisfaction on the generated instances and falls with it on the real data.
+
+The study has limitations. The multi-day instances add weekly visit patterns to instances whose locations come from Ho Chi Minh City but whose service data are partly generated. The real-data instances cover 20 and 40 of the 236 users of one UK district over one week, their time windows assume a width of two hours, and their skill grades, VIP status and familiarity histories are generated. Travel times are deterministic in the optimisation and only their effect is simulated. Familiarity is binary and permanent within the horizon, whereas in practice it may build up gradually and fade. Natural extensions are chance-constrained or robust time windows, familiarity that accumulates over several visits, caregiver-side preferences and workload fairness, and data from an HHC centre in Vietnam.
+
+\section*{Data and Code Availability}
+
+The instances, the exact Pareto fronts of the small instances, the source code of all algorithms and the raw results of every run are provided as supplementary material.
+
+\appendix
+\section{Design Tuning of QMEA-SK}\label{sec:appendix-tuning}
+
+Table~\ref{tab:tuning} reports the variants evaluated on the tuning instances T60 and T120 before the comparison. With the seven-operator pool, the normalised preference scale of Proposition~\ref{prop:insertion} gave a higher HV ratio than a fixed scale on both instances. Adding the related-removal operator M8 improved the HV ratio slightly on T60 and clearly on T120, and the intensification of the extreme archive solutions reduced it on both and was not retained.
+
+\maybeinput{tuning}
+
+\section{Taguchi Tuning of All Algorithms}\label{sec:appendix-taguchi}
+
+\maybeinput{taguchi}
+
+\IfFileExists{tables/taguchi.tex}{}{\label{tab:taguchi}}
+
+\small
+\begin{thebibliography}{99}
+
+\bibitem{bolduc2007}
+Marie-Claude Bolduc, Jacques Renaud, and Fayez Boctor.
+``A Heuristic for the Routing and Carrier Selection Problem.''
+\emph{European Journal of Operational Research}, 183(2):926--932, 2007.
+
+\bibitem{cappanera2015}
+Paola Cappanera and Maria Grazia Scutell\`{a}.
+``Joint Assignment, Scheduling, and Routing Models to Home Care Optimization: A Pattern-Based Approach.''
+\emph{Transportation Science}, 49(4):830--852, 2015.
+
+\bibitem{cappanera2022}
+Paola Cappanera and Maria Grazia Scutell\`{a}.
+``Addressing Consistency and Demand Uncertainty in the Home Care Planning Problem.''
+\emph{Flexible Services and Manufacturing Journal}, 34(1):1--39, 2022.
+
+\bibitem{carello2014}
+Giuliana Carello and Ettore Lanzarone.
+``A Cardinality-Constrained Robust Model for the Assignment Problem in Home Care Services.''
+\emph{European Journal of Operational Research}, 236(2):748--762, 2014.
+
+\bibitem{clapper2024}
+Yoram Clapper, Ren\'{e}e Bekker, Joost Berkhout, and Dennis Moeke.
+``Balancing Continuity of Care and Home Care Schedule Costs Using Blueprint Routes.''
+\emph{Operations Research for Health Care}, 42:100441, 2024.
+
+\bibitem{cote2009}
+Jean-Fran\c{c}ois C\^{o}t\'{e} and Jean-Yves Potvin.
+``A Tabu Search Heuristic for the Vehicle Routing Problem with Private Fleet and Common Carrier.''
+\emph{European Journal of Operational Research}, 198(2):464--469, 2009.
+
+\bibitem{deb2002}
+Kalyanmoy Deb, Amrit Pratap, Sameer Agarwal, and T. Meyarivan.
+``A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II.''
+\emph{IEEE Transactions on Evolutionary Computation}, 6(2):182--197, 2002.
+
+\bibitem{decerle2018}
+J. Decerle, O. Grunder, A. H. El Hassani, and O. Barakat.
+``A Memetic Algorithm for a Home Health Care Routing and Scheduling Problem.''
+\emph{Operations Research for Health Care}, 16:59--71, 2018.
+
+\bibitem{decerle2019}
+J. Decerle, O. Grunder, A. H. El Hassani, and O. Barakat.
+``A Memetic Algorithm for Multi-Objective Optimization of the Home Health Care Problem.''
+\emph{Swarm and Evolutionary Computation}, 44:712--727, 2019.
+
+\bibitem{derrac2011}
+Joaquín Derrac, Salvador García, Daniel Molina, and Francisco Herrera.
+``A Practical Tutorial on the Use of Nonparametric Statistical Tests as a Methodology for Comparing Evolutionary and Swarm Intelligence Algorithms.''
+\emph{Swarm and Evolutionary Computation}, 1(1):3--18, 2011.
+
+\bibitem{dimascolo2021}
+M. Di Mascolo, C. Martinez, and M.-L. Espinouse.
+``Routing and Scheduling in Home Health Care: A Literature Survey and Bibliometric Analysis.''
+\emph{Computers \& Industrial Engineering}, 158:107255, 2021.
+
+\bibitem{euchi2022}
+J. Euchi, M. Masmoudi, and P. Siarry.
+``Home Health Care Routing and Scheduling Problems: A Literature Review.''
+\emph{4OR}, 20(3):351--389, 2022.
+
+\bibitem{fathollahifard2020}
+A. M. Fathollahi-Fard, A. Ahmadi, F. Goodarzian, and N. Cheikhrouhou.
+``A Bi-Objective Home Healthcare Routing and Scheduling Problem Considering Patients' Satisfaction in a Fuzzy Environment.''
+\emph{Applied Soft Computing}, 93:106385, 2020.
+
+\bibitem{fathollahifard2022}
+A. M. Fathollahi-Fard, M. Hajiaghaei-Keshteli, R. Tavakkoli-Moghaddam, and N. R. Smith.
+``Bi-Level Programming for Home Health Care Supply Chain Considering Outsourcing.''
+\emph{Journal of Industrial Information Integration}, 25:100246, 2022.
+
+\bibitem{fikar2017}
+Christian Fikar and Patrick Hirsch.
+``Home Health Care Routing and Scheduling: A Review.''
+\emph{Computers \& Operations Research}, 77:86--95, 2017.
+
+\bibitem{gomes2019}
+Maria Isabel Gomes and T\^{a}nia Rodrigues Pereira Ramos.
+``Modelling and (Re-)Planning Periodic Home Social Care Services with Loyalty and Non-Loyalty Features.''
+\emph{European Journal of Operational Research}, 277(1):284--299, 2019.
+
+\bibitem{grenouilleau2019}
+F. Grenouilleau, A. Legrain, N. Lahrichi, and L.-M. Rousseau.
+``A Set Partitioning Heuristic for the Home Health Care Routing and Scheduling Problem.''
+\emph{European Journal of Operational Research}, 275(1):295--303, 2019.
+
+\bibitem{grieco2021}
+L. Grieco, M. Utley, and S. Crowe.
+``Operational Research Applied to Decisions in Home Health Care: A Systematic Literature Review.''
+\emph{Journal of the Operational Research Society}, 72(9):1960--1991, 2021.
+
+\bibitem{groer2009}
+Chris Groër, Bruce Golden, and Edward Wasil.
+``The Consistent Vehicle Routing Problem.''
+\emph{Manufacturing \& Service Operations Management}, 11(4):630--643, 2009.
+
+\bibitem{guvenkocak2024}
+\c{S}eyma G\"{u}ven-Ko\c{c}ak, Aliza Heching, P{\i}nar Keskinocak, and Alejandro Toriello.
+``Continuity of Care in Home Health Care Scheduling: A Rolling Horizon Approach.''
+\emph{Journal of Scheduling}, 27(4):375--392, 2024.
+
+\bibitem{heching2019}
+A. Heching, J. N. Hooker, and R. Kimura.
+``A Logic-Based Benders Approach to Home Healthcare Delivery.''
+\emph{Transportation Science}, 53(2):510--522, 2019.
+
+\bibitem{holm1979}
+Sture Holm.
+``A Simple Sequentially Rejective Multiple Test Procedure.''
+\emph{Scandinavian Journal of Statistics}, 6(2):65--70, 1979.
+
+\bibitem{ishibuchi2015}
+Hisao Ishibuchi, Hiroyuki Masuda, Yuki Tanigaki, and Yusuke Nojima.
+``Modified Distance Calculation in Generational Distance and Inverted Generational Distance.''
+In \emph{Evolutionary Multi-Criterion Optimization (EMO 2015)}, Lecture Notes in Computer Science 9019, pages 110--125, Springer, 2015.
+
+\bibitem{karimimamaghan2022}
+M. Karimi-Mamaghan, M. Mohammadi, P. Meyer, A. M. Karimi-Mamaghan, and E.-G. Talbi.
+``Machine Learning at the Service of Meta-Heuristics for Solving Combinatorial Optimization Problems: A State-of-the-Art.''
+\emph{European Journal of Operational Research}, 296(2):393--422, 2022.
+
+\bibitem{kovacs2014}
+A. A. Kovacs, B. L. Golden, R. F. Hartl, and S. N. Parragh.
+``Vehicle Routing Problems in Which Consistency Considerations Are Important: A Survey.''
+\emph{Networks}, 64(3):192--213, 2014.
+
+\bibitem{liu2017}
+R. Liu, B. Yuan, and Z. B. Jiang.
+``Mathematical Model and Exact Algorithm for the Home Care Worker Scheduling and Routing Problem with Lunch Break Requirements.''
+\emph{International Journal of Production Research}, 55(2):558--575, 2017.
+
+\bibitem{ma2023}
+X. M. Ma, Y. P. Fu, K. Z. Gao, H. Zhang, and J. H. Mou.
+``A Knowledge-Based Multi-Objective Evolutionary Algorithm for Solving Home Health Care Routing and Scheduling Problems with Multiple Centers.''
+\emph{Applied Soft Computing}, 144:110491, 2023.
+
+\bibitem{ma2025}
+Xiaomeng Ma, Xujin Pu, Yaping Fu, Kaizhou Gao, and Yuchen Xu.
+``Home Health Care Routing and Scheduling Problems Considering Patient Classification and Outsourcing: Modeling and a Solution Algorithm.''
+\emph{Computers \& Operations Research}, 182:107143, 2025.
+
+\bibitem{nickel2012}
+S. Nickel, M. Schr\"{o}der, and J. Steeg.
+``Mid-Term and Short-Term Planning Support for Home Health Care Services.''
+\emph{European Journal of Operational Research}, 219(3):574--587, 2012.
+
+\bibitem{nikzad2021}
+E. Nikzad, M. Bashiri, and B. Abbasi.
+``A Matheuristic Algorithm for Stochastic Home Health Care Planning.''
+\emph{European Journal of Operational Research}, 288(3):753--774, 2021.
+
+\bibitem{polnik2018}
+Mateusz D. Polnik, Annalisa Riccardi, and Kerem Akartunal{\i}.
+``Dataset of Home Care Scheduling and Routing Problems with Synchronized Visits.''
+University of Strathclyde, dataset, 2018. DOI 10.15129/2d4885e1-bc24-414b-83ce-a846fb5c9689, Open Data Commons Attribution License. Accessed 18 November 2026.
+
+\bibitem{polnik2021}
+Mateusz D. Polnik, Annalisa Riccardi, and Kerem Akartunal{\i}.
+``A Multistage Optimisation Algorithm for the Large Vehicle Routing Problem with Time Windows and Synchronised Visits.''
+\emph{Journal of the Operational Research Society}, 72(11):2396--2411, 2021.
+
+\bibitem{qi2022}
+R. Qi, J. Q. Li, J. Wang, H. Jin, and Y. Y. Han.
+``QMOEA: A Q-Learning-Based Multiobjective Evolutionary Algorithm for Solving Time-Dependent Green Vehicle Routing Problems with Time Windows.''
+\emph{Information Sciences}, 608:178--201, 2022.
+
+\bibitem{ropke2006}
+Stefan Ropke and David Pisinger.
+``An Adaptive Large Neighborhood Search Heuristic for the Pickup and Delivery Problem with Time Windows.''
+\emph{Transportation Science}, 40(4):455--472, 2006.
+
+\bibitem{savelsbergh1992}
+Martin W. P. Savelsbergh.
+``The Vehicle Routing Problem with Time Windows: Minimizing Route Duration.''
+\emph{ORSA Journal on Computing}, 4(2):146--154, 1992.
+
+\bibitem{shi2017}
+Y. Shi, T. Boudouh, and O. Grunder.
+``A Hybrid Genetic Algorithm for a Home Health Care Routing Problem with Time Window and Fuzzy Demand.''
+\emph{Expert Systems with Applications}, 72:160--176, 2017.
+
+\bibitem{shi2019}
+Y. Shi, T. Boudouh, and O. Grunder.
+``A Robust Optimization for a Home Health Care Routing and Scheduling Problem with Consideration of Uncertain Travel and Service Times.''
+\emph{Transportation Research Part E: Logistics and Transportation Review}, 128:52--95, 2019.
+
+\bibitem{smilowitz2013}
+K. Smilowitz, M. Nowak, and T. Jiang.
+``Workforce Management in Periodic Delivery Operations.''
+\emph{Transportation Science}, 47(2):214--230, 2013.
+
+\bibitem{watkins1992}
+Christopher J. C. H. Watkins and Peter Dayan.
+``Q-Learning.''
+\emph{Machine Learning}, 8:279--292, 1992.
+
+\bibitem{xiang2023}
+T. Xiang, Y. F. Li, and W. Y. Szeto.
+``The Daily Routing and Scheduling Problem of Home Health Care: Based on Costs and Participants' Preference Satisfaction.''
+\emph{International Transactions in Operational Research}, 30(1):39--69, 2023.
+
+\bibitem{yang2021}
+M. Yang, Y. D. Ni, and L. Yang.
+``A Multi-Objective Consistent Home Healthcare Routing and Scheduling Problem in an Uncertain Environment.''
+\emph{Computers \& Industrial Engineering}, 160:107560, 2021.
+
+\bibitem{zhang2007}
+Qingfu Zhang and Hui Li.
+``MOEA/D: A Multiobjective Evolutionary Algorithm Based on Decomposition.''
+\emph{IEEE Transactions on Evolutionary Computation}, 11(6):712--731, 2007.
+
+\bibitem{zhong2007}
+H. Zhong, R. W. Hall, and M. Dessouky.
+``Territory Planning and Vehicle Dispatching with Driver Learning.''
+\emph{Transportation Science}, 41(1):74--89, 2007.
+
+\bibitem{zitzler1999}
+Eckart Zitzler and Lothar Thiele.
+``Multiobjective Evolutionary Algorithms: A Comparative Case Study and the Strength Pareto Approach.''
+\emph{IEEE Transactions on Evolutionary Computation}, 3(4):257--271, 1999.
+
+\bibitem{zitzler2001}
+Eckart Zitzler, Marco Laumanns, and Lothar Thiele.
+``SPEA2: Improving the Strength Pareto Evolutionary Algorithm.''
+TIK-Report 103, Computer Engineering and Networks Laboratory (TIK), ETH Zurich, 2001.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,46 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Taguchi tuning: levels, selected values and influence of each parameter.}
+\label{tab:taguchi}
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Algorithm & Parameter & Levels & Selected & $\Delta$ & Rank \\
+\midrule
+NSGA-II & $N$ & 50, 75, 100, 150 & 50 & 0.0341 & 2 \\
+ & $p_m$ & 0.25, 0.5, 0.8, 1.0 & 0.8 & 0.0403 & 1 \\
+\addlinespace
+MOEA/D & $N$ & 50, 75, 100, 150 & 100 & 0.0209 & 2 \\
+ & $p_m$ & 0.25, 0.5, 0.8, 1.0 & 1.0 & 0.0401 & 1 \\
+ & $T$ & 8, 12, 16, 20 & 12 & 0.0126 & 3 \\
+\addlinespace
+SPEA2 & $N$ & 50, 75, 100, 150 & 75 & 0.0034 & 2 \\
+ & $p_m$ & 0.25, 0.5, 0.8, 1.0 & 0.8 & 0.0515 & 1 \\
+\addlinespace
+IMOABC & $N$ & 25, 50, 75, 100 & 100 & 0.0300 & 1 \\
+ & Limit & 25, 100, 500, 1500 & 500 & 0.0186 & 2 \\
+\addlinespace
+QMOEA & $N$ & 50, 100, 150, 200 & 100 & 0.0529 & 2 \\
+ & LS rate & 0.2, 0.4, 0.6, 0.8 & 0.2 & 0.0764 & 1 \\
+\addlinespace
+MO-ALNS & Segment length & 50, 100, 200, 400 & 100 & 0.0037 & 1 \\
+ & Reaction factor & 0.05, 0.1, 0.2, 0.4 & 0.4 & 0.0024 & 2 \\
+\addlinespace
+QMEA-K & $N$ & 30, 50, 75, 100 & 30 & 0.0107 & 2 \\
+ & $\alpha_A$ & 0.2, 0.4, 0.6, 0.8 & 0.2 & 0.0053 & 3 \\
+ & $\beta_A$ & 5, 10, 15, 20 & 5 & 0.0109 & 1 \\
+ & $T$ & 10, 15, 20, 25 & 10 & 0.0035 & 4 \\
+\addlinespace
+QMEA-SK & $N$ & 30, 50, 75, 100 & 50 & 0.0180 & 1 \\
+ & $\alpha_A$ & 0.2, 0.4, 0.6, 0.8 & 0.2 & 0.0056 & 2 \\
+ & $\beta_A$ & 5, 10, 15, 20 & 10 & 0.0042 & 3 \\
+ & $\varepsilon$ & 0.05, 0.1, 0.15, 0.3 & 0.1 & 0.0038 & 4 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: Sixteen configurations per algorithm (L16 orthogonal array), 5 runs on each of T60, T120 and D-T60. $\Delta$ is the range of the mean HV ratio over the four levels of a parameter (main effect); rank 1 is the most influential parameter.
+\end{minipage}
+\end{table}

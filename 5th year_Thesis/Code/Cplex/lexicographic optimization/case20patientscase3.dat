@@ -1,0 +1,28 @@
+/*********************************************
+ * OPL 12.9.0.0 Data
+ * Author: LINH
+ * Creation Date: 16 Oct 2025 at 15:27:00
+ *********************************************/
+SheetConnection X("data_new_cplex.xlsx");
+
+I = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20};
+I1 = {1,2,3,4,5,6};      // VIP indices
+I2 = {7,8,9,10,11,12,13,14,15,16,17,18,19,20};      // Ordinary indices
+K  = {1,2,3};                    // 3 caregivers
+a from SheetRead(X, "Sheet3!AE3:AE22");
+t from SheetRead(X, "Sheet3!B3:V23");  
+e_i    from SheetRead(X, "Sheet3!Y3:Y22");  
+L_i   from SheetRead(X, "Sheet3!Z3:Z22"); 
+r   from SheetRead(X, "Sheet3!AD3:AD22");  
+p from SheetRead(X, "Sheet3!AA3:AC22");  
+
+q    = 8;          // max patients per caregiver (constraint 21)
+g    = 20;          // in-house capacity (constraint 20)
+
+E    = 2;          // max skill deviation
+BIGM = 100000;    // big-M
+w=1;
+LexMode = 3;
+CostStar = 0;
+SatStar  = 0;
+epsFix   = 1e-3;

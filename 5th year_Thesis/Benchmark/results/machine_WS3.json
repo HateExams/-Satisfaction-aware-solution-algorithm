@@ -1,0 +1,31 @@
+{
+ "host": "WS3",
+ "os": "Windows-11-10.0.26200-SP0",
+ "cpu": "INTEL(R) XEON(R) SILVER 4516Y+",
+ "logical_cpus": 96,
+ "physical_cores": 48,
+ "ram_gb": 255.7,
+ "python": "3.13.15",
+ "packages": {
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "matplotlib": "3.10.8"
+ },
+ "workers": 95,
+ "date": "2026-11-18 15:45:25",
+ "single_process_fe_per_s": {
+  "single-day": 3498.4365662241303,
+  "multi-day": 1723.8633017830803
+ },
+ "parallel_fe_per_s": {
+  "single-day": 2418.4973871229276,
+  "multi-day": 1580.576711894102
+ },
+ "parallel_efficiency": {
+  "single-day": 0.6913080575684746,
+  "multi-day": 0.9168805381837587
+ },
+ "estimated_total_cpu_hours": 165.3,
+ "estimated_wall_hours": 1.7
+}

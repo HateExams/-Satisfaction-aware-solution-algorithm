@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Multi-day benchmark instances.}
+\label{tab:instances-md}
+\begin{tabular}{@{}lrrrrrrrl@{}}
+\toprule
+Instance & $|D|$ & $|I|$ & $|V|$ & $|I_1|$ & $|K|$ & $q$ & $g$ & Reference front \\
+\midrule
+D-S8 & 3 & 8 & 19 & 2 & 3 & 4 & 8 & exact (15) \\
+D-S10 & 3 & 10 & 22 & 2 & 3 & 4 & 10 & exact (19) \\
+D-M40 & 5 & 40 & 132 & 10 & 6 & 6 & 35 & best known (96) \\
+D-M60 & 5 & 60 & 213 & 15 & 10 & 6 & 55 & best known (155) \\
+D-L80 & 5 & 80 & 261 & 20 & 15 & 8 & 75 & best known (283) \\
+D-G100 & 5 & 100 & 287 & 25 & 19 & 8 & 94 & best known (327) \\
+GLA-20 & 7 & 20 & 256 & 5 & 5 & 12 & 19 & best known (192) \\
+GLA-40 & 7 & 40 & 538 & 10 & 10 & 12 & 38 & best known (419) \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: $|I_1|$ is the number of VIP patients, $|V|$ the number of visits. The number in parentheses is the number of points of the reference front.
+\end{minipage}
+\end{table}

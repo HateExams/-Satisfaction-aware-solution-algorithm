@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Single-day benchmark instances.}
+\label{tab:instances}
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+Instance & $|I|$ & $|I_1|$ & $|K|$ & $q$ & $g$ & Reference front \\
+\midrule
+S10 & 10 & 2 & 3 & 4 & 10 & exact (11) \\
+S15 & 15 & 4 & 3 & 5 & 15 & exact (11) \\
+S20 & 20 & 6 & 3 & 8 & 20 & exact (16) \\
+M40 & 40 & 10 & 6 & 6 & 35 & best known (22) \\
+M60 & 60 & 15 & 10 & 6 & 55 & best known (44) \\
+L80 & 80 & 20 & 15 & 8 & 75 & best known (76) \\
+G100 & 100 & 25 & 19 & 8 & 94 & best known (105) \\
+G150 & 150 & 38 & 28 & 8 & 141 & best known (143) \\
+G200 & 200 & 50 & 38 & 8 & 188 & best known (181) \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: $|I_1|$ is the number of VIP patients. The number in parentheses is the number of points of the reference front.
+\end{minipage}
+\end{table}

@@ -1,0 +1,44 @@
+\begin{table}[H]
+\centering
+\small
+\caption{IGD$^+$ of QMEA-SK and its ablated variants (multi-day instances).}
+\label{tab:ablation-igd-md}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Instance & QMEA-SK & QMEA-SK/-PR & QMEA-SK/-SK & QMEA-SK/-QO \\
+\midrule
+D-S8 & \textbf{0.0000}$^{\phantom{\approx}}$ & 0.0004$^{\approx}$ & \textbf{0.0000}$^{\approx}$ & \textbf{0.0000}$^{\approx}$ \\
+ & {\footnotesize (0.0000)}$^{\phantom{\approx}}$ & {\footnotesize (0.0020)}$^{\phantom{\approx}}$ & {\footnotesize (0.0000)}$^{\phantom{\approx}}$ & {\footnotesize (0.0000)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-S10 & 0.0024$^{\phantom{\approx}}$ & 0.0138$^{-}$ & \textbf{0.0019}$^{\approx}$ & \textbf{0.0018}$^{\approx}$ \\
+ & {\footnotesize (0.0014)}$^{\phantom{\approx}}$ & {\footnotesize (0.0029)}$^{\phantom{\approx}}$ & {\footnotesize (0.0018)}$^{\phantom{\approx}}$ & {\footnotesize (0.0019)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-M40 & \textbf{0.0308}$^{\phantom{\approx}}$ & 0.0980$^{-}$ & 0.0352$^{\approx}$ & 0.0428$^{-}$ \\
+ & {\footnotesize (0.0078)}$^{\phantom{\approx}}$ & {\footnotesize (0.0142)}$^{\phantom{\approx}}$ & {\footnotesize (0.0099)}$^{\phantom{\approx}}$ & {\footnotesize (0.0154)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-M60 & 0.0374$^{\phantom{\approx}}$ & 0.1028$^{-}$ & \textbf{0.0346}$^{\approx}$ & 0.0414$^{\approx}$ \\
+ & {\footnotesize (0.0140)}$^{\phantom{\approx}}$ & {\footnotesize (0.0154)}$^{\phantom{\approx}}$ & {\footnotesize (0.0094)}$^{\phantom{\approx}}$ & {\footnotesize (0.0151)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-L80 & \textbf{0.0180}$^{\phantom{\approx}}$ & 0.1848$^{-}$ & 0.0194$^{\approx}$ & 0.0246$^{-}$ \\
+ & {\footnotesize (0.0049)}$^{\phantom{\approx}}$ & {\footnotesize (0.0144)}$^{\phantom{\approx}}$ & {\footnotesize (0.0049)}$^{\phantom{\approx}}$ & {\footnotesize (0.0057)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-G100 & \textbf{0.0171}$^{\phantom{\approx}}$ & 0.2294$^{-}$ & 0.0205$^{\approx}$ & 0.0238$^{-}$ \\
+ & {\footnotesize (0.0048)}$^{\phantom{\approx}}$ & {\footnotesize (0.0167)}$^{\phantom{\approx}}$ & {\footnotesize (0.0110)}$^{\phantom{\approx}}$ & {\footnotesize (0.0063)}$^{\phantom{\approx}}$ \\
+\addlinespace
+GLA-20 & \textbf{0.0103}$^{\phantom{\approx}}$ & 0.0548$^{-}$ & 0.0123$^{\approx}$ & \textbf{0.0104}$^{\approx}$ \\
+ & {\footnotesize (0.0041)}$^{\phantom{\approx}}$ & {\footnotesize (0.0058)}$^{\phantom{\approx}}$ & {\footnotesize (0.0057)}$^{\phantom{\approx}}$ & {\footnotesize (0.0038)}$^{\phantom{\approx}}$ \\
+\addlinespace
+GLA-40 & \textbf{0.0138}$^{\phantom{\approx}}$ & 0.1302$^{-}$ & 0.0149$^{\approx}$ & 0.0181$^{-}$ \\
+ & {\footnotesize (0.0053)}$^{\phantom{\approx}}$ & {\footnotesize (0.0196)}$^{\phantom{\approx}}$ & {\footnotesize (0.0050)}$^{\phantom{\approx}}$ & {\footnotesize (0.0050)}$^{\phantom{\approx}}$ \\
+\midrule
+$+/-/\approx$ & --$^{\phantom{\approx}}$ & 0/7/1$^{\phantom{\approx}}$ & 0/0/8$^{\phantom{\approx}}$ & 0/4/4$^{\phantom{\approx}}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: Mean of the IGD$^+$ over 20 independent runs, with the standard deviation in parentheses below; lower is better. The superscripts $+$, $-$ and $\approx$ indicate that the algorithm is significantly better than, significantly worse than, or not significantly different from QMEA-SK (two-sided Mann--Whitney $U$ test, $\alpha=0.05$); the last row counts them. The best mean per instance is in bold.
+\end{minipage}
+\end{table}

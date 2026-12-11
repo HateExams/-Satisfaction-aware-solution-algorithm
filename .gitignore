@@ -1,0 +1,13 @@
+# Office lock and temp files
+~$*
+~WRL*.tmp
+# LaTeX build files
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+# Python caches
+__pycache__/
+*.pyc

@@ -1,0 +1,30 @@
+/*********************************************
+ * OPL 12.9.0.0 Data
+ * Author: LINH
+ * Creation Date: 16 Oct 2025 at 15:27:00
+ *********************************************/
+SheetConnection X("data_new_cplex.xlsx");
+
+I  = {1,2,3,4,5,6,7,8,9,10};
+I1 = {1,2};
+I2 = {3,4,5,6,7,8,9,10};
+K  = {1,2,3};
+
+a   from SheetRead(X, "Sheet1!U3:U12");
+t   from SheetRead(X, "Sheet1!B3:L13");
+e_i from SheetRead(X, "Sheet1!O3:O12");
+L_i from SheetRead(X, "Sheet1!P3:P12");
+r   from SheetRead(X, "Sheet1!T3:T12");
+p   from SheetRead(X, "Sheet1!Q3:S12");
+
+q = 4;
+g = 10;
+
+E    = 2;
+BIGM = 100000;
+w    = 1;
+
+// epsilon parameters
+epsSat = 4.5;
+epsTol = 1e-3;
+

@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Accuracy on the multi-day instances with exact Pareto fronts.}
+\label{tab:small-exact-md}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l@{\hspace{14pt}}rrr@{\hspace{14pt}}rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{D-S8} & \multicolumn{3}{c}{D-S10} \\
+Algorithm & Found & Cost gap & Sat.\ gap & Found & Cost gap & Sat.\ gap \\
+\midrule
+NSGA-II & 99.3 & 0.00 & 0.12 & 53.4 & 0.00 & 0.00 \\
+MOEA/D & 93.3 & 0.00 & 0.00 & 53.7 & 0.00 & 0.31 \\
+SPEA2 & 99.3 & 0.00 & 0.24 & 60.0 & 0.00 & 0.00 \\
+IMOABC & 53.0 & 0.00 & 0.00 & 13.9 & 0.00 & 0.00 \\
+QMOEA & \textbf{100.0} & 0.00 & 0.00 & 61.1 & 0.00 & 0.00 \\
+MO-ALNS & 98.7 & 0.00 & 0.24 & \textbf{90.0} & 0.00 & 0.00 \\
+QMEA-K & 98.0 & 0.00 & 0.61 & 58.7 & 0.00 & 0.31 \\
+QMEA-SK & \textbf{100.0} & 0.00 & 0.00 & 87.1 & 0.00 & 0.10 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: All values in percent, averaged over 20 independent runs. Found is the share of exact Pareto points reported by a run (same satisfaction, cost within 0.01); the best value per instance is in bold. Cost gap and Sat.\ gap compare the mean best cost and the mean best satisfaction of a run with the extreme points of the exact front.
+\end{minipage}
+\end{table}

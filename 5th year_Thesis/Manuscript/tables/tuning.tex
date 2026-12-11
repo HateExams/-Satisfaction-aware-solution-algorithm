@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Tuning experiments on T60 and T120 (HV ratio, six runs).}
+\label{tab:tuning}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Variant & Description & T60 & T120 \\
+\midrule
+QMEA-SK & Final design (normalised $\rho$, M1--M8) & 0.939 (0.015) & 0.970 (0.017) \\
+QMEA-SK(7ops) & Without M8 & 0.938 (0.018) & 0.946 (0.015) \\
+QMEA-SK(sigma) & Fixed scale $\rho=\lambda\max_i l_i$, without M8 & 0.920 (0.018) & 0.939 (0.005) \\
+QMEA-SK(+ext) & Final design and extreme-point intensification & 0.929 (0.041) & 0.963 (0.013) \\
+MO-ALNS & Competitor & 0.943 (0.006) & 0.949 (0.009) \\
+NSGA-II & Competitor & 0.907 (0.033) & 0.877 (0.008) \\
+SPEA2 & Competitor & 0.900 (0.047) & 0.853 (0.010) \\
+MOEA/D & Competitor & 0.889 (0.008) & 0.859 (0.015) \\
+QMEA-K & Competitor & 0.852 (0.032) & 0.825 (0.021) \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.9\linewidth}
+\footnotesize
+Notes: Mean (standard deviation) of the HV ratio with respect to the non-dominated union of all tuning runs. The tuning instances are generated like G100--G200 with different seeds and are not used elsewhere.
+\end{minipage}
+\end{table}

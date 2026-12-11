@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Friedman average ranks on the HV ratio (single-day instances, ablation study).}
+\label{tab:ablation-ranks-sd}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Algorithm & Average rank & $p$ (Wilcoxon) & $p$ (Holm) \\
+\midrule
+QMEA-SK & 2.00 & -- & -- \\
+QMEA-SK/-SK & 2.00 & 1.0000 & 1.0000 \\
+QMEA-SK/-QO & 2.11 & 0.9453 & 1.0000 \\
+QMEA-SK/-PR & 3.89 & 0.0039 & 0.0117 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.9\linewidth}
+\footnotesize
+Notes: Ranks are computed per instance on the mean HV ratio (1 = best) and averaged over the instances. Friedman test: $\chi^2=14.58$, $p=0.0022$. The $p$-values compare QMEA-SK with each algorithm by the Wilcoxon signed-rank test on the per-instance means, with Holm's correction.
+\end{minipage}
+\end{table}

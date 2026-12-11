@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Mean CPU time per run in seconds (multi-day instances).}
+\label{tab:runtime-md}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Instance & NSGA-II & MOEA/D & SPEA2 & IMOABC & QMOEA & MO-ALNS & QMEA-K & QMEA-SK \\
+\midrule
+D-S8 & 6.5 & 6.1 & 23.9 & 3.6 & 5.5 & 3.9 & 5.6 & 5.9 \\
+D-S10 & 8.5 & 7.9 & 30.6 & 4.6 & 7.0 & 5.0 & 7.0 & 7.4 \\
+D-M40 & 162.8 & 148.4 & 210.5 & 84.6 & 130.4 & 100.8 & 129.6 & 124.0 \\
+D-M60 & 455.4 & 390.3 & 530.9 & 216.9 & 347.7 & 268.5 & 342.5 & 338.4 \\
+D-L80 & 821.2 & 656.8 & 893.4 & 364.6 & 599.3 & 458.4 & 587.1 & 689.8 \\
+D-G100 & 1058.0 & 836.4 & 1112.0 & 487.4 & 760.6 & 610.8 & 784.3 & 931.1 \\
+GLA-20 & 493.6 & 428.6 & 606.1 & 246.6 & 385.7 & 317.9 & 379.0 & 373.9 \\
+GLA-40 & 2719.7 & 2182.2 & 2934.4 & 1154.3 & 1985.2 & 1617.6 & 1949.2 & 2176.5 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.9\linewidth}
+\footnotesize
+Notes: All algorithms stop after 1200 fitness evaluations per patient (single-day) or per visit (multi-day). Single-threaded Python implementation.
+\end{minipage}
+\end{table}
