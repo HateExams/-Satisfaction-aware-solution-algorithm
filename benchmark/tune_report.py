@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Summarise the tuning runs (results/tuning): mean HV ratio / IGD+ against the union reference front,
-and write the appendix table ../Manuscript/tables/tuning.tex."""
+and write the appendix table ../manuscript/tables/tuning.tex."""
 import glob
 import json
 import os

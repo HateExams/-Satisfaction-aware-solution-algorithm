@@ -4,8 +4,8 @@ Benchmark instances for the HHCRSP with patient classification, outsourcing and
 preference satisfaction.
 
 Instance sets
-  S10, S15, S20 : input data of the MIP study (Data/data_cplex.xlsx); exact fronts from exact_front.py
-  M40, M60, L80 : thesis instances (Data/data_python1_<n>patients.xlsx); two L_i < e_i records of L80 corrected
+  S10, S15, S20 : input data of the MIP study (data/data_cplex.xlsx); exact fronts from exact_front.py
+  M40, M60, L80 : thesis instances (data/data_python1_<n>patients.xlsx); two L_i < e_i records of L80 corrected
   G100 ... G200 : generated with generate() (same spatial design as Code/Python/coordinate.py,
                   attributes resampled from the empirical distributions of M40/M60/L80)
 
@@ -25,7 +25,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BENCH_DIR = os.path.normpath(os.path.join(HERE, ".."))
-DATA_DIR = os.path.normpath(os.path.join(BENCH_DIR, "..", "Data"))
+DATA_DIR = os.path.normpath(os.path.join(BENCH_DIR, "..", "data"))
 INST_DIR = os.path.join(BENCH_DIR, "instances")
 
 _CG3 = [2, 3, 1]

@@ -29,7 +29,7 @@ usage
   python compact_mip.py S10 S10-E1 S15 S15-E1 --time-limit 3600        -> results/compact_mip.json
   python compact_mip.py M40 M60 L80 --extremes --time-limit 1800
   python compact_mip.py D-S8 D-S8-E1 D-S10 D-S10-E1 --time-limit 3600  -> results/compact_mip_md.json
-  python compact_mip.py --table                                        -> Manuscript/tables/compact-mip.tex
+  python compact_mip.py --table                                        -> manuscript/tables/compact-mip.tex
 """
 import argparse
 import json
@@ -407,7 +407,7 @@ def best_known(inst):
 
 
 def table():
-    """LaTeX table of the direct solutions -> Manuscript/tables/compact-mip.tex"""
+    """LaTeX table of the direct solutions -> manuscript/tables/compact-mip.tex"""
     sd = json.load(open(OUT)) if os.path.exists(OUT) else {}
     md = json.load(open(OUT_MD)) if os.path.exists(OUT_MD) else {}
     order = ["S10", "S15", "S20", "D-S8", "D-S10"]

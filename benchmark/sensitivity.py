@@ -3,7 +3,7 @@
 Sensitivity of the Pareto front to the centre capacity g and to the outsourcing price (l_i = theta * r_i).
 QMEA-SK, 5 runs per setting, union front per setting.
 
-usage: python sensitivity.py L80   -> results/sensitivity_L80.json, ../Manuscript/figures/sensitivity-L80.png
+usage: python sensitivity.py L80   -> results/sensitivity_L80.json, ../manuscript/figures/sensitivity-L80.png
 """
 import copy
 import json

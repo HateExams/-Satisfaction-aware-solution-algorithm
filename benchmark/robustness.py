@@ -9,7 +9,7 @@ not re-optimised).  Reported per plan: probability that every visit is on time, 
 expected total lateness.
 
 usage: python robustness.py L80 D-L80 [--algo QMEA-SK] [--cv 0.1 0.2 0.3] [--scenarios 1000]
-       -> results/robustness_<instance>.csv, ../Manuscript/figures/robustness.png
+       -> results/robustness_<instance>.csv, ../manuscript/figures/robustness.png
 """
 import argparse
 import glob

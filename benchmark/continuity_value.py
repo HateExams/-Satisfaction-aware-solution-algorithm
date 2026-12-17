@@ -9,7 +9,7 @@ union, satisfaction gap at equal cost, and continuity statistics (distinct careg
 familiar visits) of the extreme plans.
 
 usage: python continuity_value.py D-M40 D-L80 [--runs 5] [--workers W]
-       -> results/continuity_value.json, ../Manuscript/figures/continuity-value.png
+       -> results/continuity_value.json, ../manuscript/figures/continuity-value.png
 """
 import argparse
 import json

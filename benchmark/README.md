@@ -1,6 +1,6 @@
 # HHCRSP benchmark: QMEA-SK vs competitors
 
-Code for the manuscript in `../Manuscript`. Everything runs from this folder with Python 3.13
+Code for the manuscript in `../manuscript`. Everything runs from this folder with Python 3.13
 (numpy, pandas, openpyxl, scipy, matplotlib).
 
 | File | Purpose |
@@ -53,8 +53,8 @@ python tune_report.py
 
 ## Data notes
 
-* `S10`, `S15`, `S20` use exactly the data read by the CPLEX models (`Data/data_cplex.xlsx`). The Python
-  workbooks `Data/data_python1_*.xlsx` have different skill requirements for several patients.
+* `S10`, `S15`, `S20` use exactly the data read by the CPLEX models (`../data/data_cplex.xlsx`). The Python
+  workbooks `../data/data_python1_*.xlsx` have different skill requirements for several patients.
 * Two thesis CPLEX points for S10 (587.68 at satisfaction 6.0 and 742.38 at 7.0) are not reproducible: exhaustive
   enumeration gives 609.92 and 764.61, and all other 21 CPLEX points (data 1 and data 2) are reproduced exactly.
 * In the original `L80` data two ordinary patients (65, 66) have time windows that close before they open; the loader

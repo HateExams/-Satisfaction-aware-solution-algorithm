@@ -89,7 +89,7 @@ def main():
             if inst:
                 cmd += ["--instances"] + inst
             sh(f"run_{step}", cmd)
-        elif step == "real":  # Glasgow real-data instances (needs Data/glasgow/*.csv)
+        elif step == "real":  # Glasgow real-data instances (needs data/glasgow/*.csv)
             cmd = [py, "run_experiments.py", "--suite", "real", "--set", "all", "--runs", runs, "--workers", w,
                    "--fe-factor", fe]
             if os.path.exists(params):
