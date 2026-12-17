@@ -18,6 +18,14 @@ The algorithms are model-agnostic: every model-specific operation is taken from 
             local search, (C3) operator-level Q-learning over an extended operator pool
   QMEA-SK/-PR, /-SK, /-QO : ablations removing C1, C2 or C3
 
+Control experiments (control_experiments.py)
+  NSGA-II+PR, MOEA/D+PR, QMEA-K+PR : the baselines with the preference-guided repair C1 (fair comparison)
+  NSGA-II+PR+OPS                   : NSGA-II with C1 and the extended mutation pool of QMEA-SK
+  QMEA-SK/-LS                      : QMEA-SK without any archive local search (QMEA-SK/-SK replaces C2 by
+                                     Ma et al.'s KLS1-4 instead of removing it)
+  QMEA-SK/-FW                      : framework chosen uniformly at random instead of by Q-learning
+  QMEA-SK/-QL                      : both Q-learning levels replaced by uniform random choice
+
 Every algorithm accepts keyword parameters (population size N, mutation probability pm, ...); the defaults are
 the settings of the first benchmark round, tuned values are passed by run_experiments.py --params.
 """
@@ -123,28 +131,34 @@ def _update_archive(arc, cands, N):
 
 
 # ---------------------------------------------------------------------------- NSGA-II
-def nsga2(pb, N=50, pm=1.0, **_):
+def nsga2(pb, N=50, pm=1.0, pref=False, ext=False, **_):
+    """pref=True: preference-guided repair C1 (each individual carries a preference lambda, inherited as in
+    QMEA-SK); ext=True: the extended mutation pool of QMEA-SK, chosen uniformly."""
     O = pb.ops
-    ops, sel = O.MA_MUTATIONS, UniformSel(len(O.MA_MUTATIONS))
-    pop = C.nsga2_select(O.initial_population(pb, N), N)
+    ops = O.EXT_MUTATIONS if ext else O.MA_MUTATIONS
+    sel = UniformSel(len(ops))
+    pop = C.nsga2_select(O.initial_population(pb, N, pref), N)
     while pb.left() > 0:
         off = []
         for _ in range(N):
             if pb.left() <= 0:
                 break
             p1, p2 = C.tournament(pop), C.tournament(pop)
-            off.append(_vary(pb, O.crossover(pb, p1, p2), ops, sel, False, (p1, p2), pm))
+            off.append(_vary(pb, O.crossover(pb, p1, p2, pref), ops, sel, pref, (p1, p2), pm))
         pop = C.nsga2_select(pop + off, N)
     return {}
 
 
 # ---------------------------------------------------------------------------- MOEA/D
-def moead(pb, N=50, T=20, nr=2, delta=0.9, pm=1.0, **_):
+def moead(pb, N=50, T=20, nr=2, delta=0.9, pm=1.0, pref=False, ext=False, **_):
+    """pref=True: preference-guided repair C1 with the satisfaction weight of the subproblem as preference
+    (as in the decomposition framework of QMEA-SK); ext=True: extended mutation pool."""
     O = pb.ops
-    ops, sel = O.MA_MUTATIONS, UniformSel(len(O.MA_MUTATIONS))
+    ops = O.EXT_MUTATIONS if ext else O.MA_MUTATIONS
+    sel = UniformSel(len(ops))
     lams = _weights(N)
     B = _neighbours(lams, T)
-    pop = O.initial_population(pb, N)
+    pop = O.initial_population(pb, N, pref)
     z = [min(pb.norm(s)[0] for s in pop), min(pb.norm(s)[1] for s in pop)]
     while pb.left() > 0:
         for j in random.sample(range(N), N):
@@ -152,7 +166,8 @@ def moead(pb, N=50, T=20, nr=2, delta=0.9, pm=1.0, **_):
                 break
             P = B[j] if random.random() < delta else list(range(N))
             a, b = random.sample(P, 2)
-            ch = _vary(pb, O.crossover(pb, pop[a], pop[b]), ops, sel, False, (pop[a], pop[b]), pm)
+            child = O.crossover(pb, pop[a], pop[b], pref, lam=lams[j][1] if pref else None)
+            ch = _vary(pb, child, ops, sel, pref, (pop[a], pop[b]), pm)
             f = pb.norm(ch)
             z = [min(z[0], f[0]), min(z[1], f[1])]
             c = 0
@@ -389,15 +404,21 @@ def _intensify_extremes(pb, arc, tries=10):
     return new
 
 
+def _no_local_search(pb, sol):
+    return sol
+
+
 def qmea(pb, N=50, T=20, alpha=0.6, beta=10, pref=False, ops=None, sel="adaptive", ls="ma", extreme=False,
-         eps_fw=0.1, eps_op=0.15, pm=1.0, **_):
+         eps_fw=0.1, eps_op=0.15, pm=1.0, fw_sel="q", **_):
     """QMEA-K skeleton (Ma et al. 2025): Q-learning chooses between a dominance-based (NSGA-II) and a
     decomposition-based (MOEA/D) population evolution; the external archive is evolved with mutations
-    and knowledge-based local search."""
+    and knowledge-based local search.
+      ls     : "sk" (C2), "ma" (KLS1-4 of Ma et al.) or "none" (no archive local search)
+      fw_sel : "q" (framework chosen by Q-learning) or "random" (uniform choice; control experiment)"""
     O = pb.ops
     ops = ops if ops is not None else O.MA_MUTATIONS
     selector = {"adaptive": AdaptiveSel, "q": lambda n: QOpSel(n, eps=eps_op), "uniform": UniformSel}[sel](len(ops))
-    local = O.apply_sk if ls == "sk" else O.apply_ma_kls
+    local = {"sk": O.apply_sk, "ma": O.apply_ma_kls, "none": _no_local_search}[ls]
     lams = _weights(N)
     B = _neighbours(lams, T)
     pop = C.nsga2_select(O.initial_population(pb, N, pref), N)
@@ -442,7 +463,7 @@ def qmea(pb, N=50, T=20, alpha=0.6, beta=10, pref=False, ops=None, sel="adaptive
         return C.nsga2_select(reps + pop, N)
 
     while pb.left() > 0:
-        a = fw.act(state)
+        a = fw.act(state) if fw_sel == "q" else random.randrange(2)
         fw_count[a] += 1
         pop = dominance(pop) if a == 0 else decomposition(pop)
         hv = C.hv_norm(pb, [s for s in pop if s.rank == 0])
@@ -499,6 +520,40 @@ def qmeask_no_qo(pb, **kw):
     return qmea(pb, pref=True, ops=pb.ops.EXT_MUTATIONS, sel="uniform", ls="sk", **kw)
 
 
+# ---------------------------------------------------------------------------- control experiments
+def _only(kw, *drop):
+    return {k: v for k, v in kw.items() if k not in drop}
+
+
+def nsga2_pr(pb, **kw):
+    return nsga2(pb, pref=True, ext=False, **_only(kw, "pref", "ext"))
+
+
+def nsga2_pr_ops(pb, **kw):
+    return nsga2(pb, pref=True, ext=True, **_only(kw, "pref", "ext"))
+
+
+def moead_pr(pb, **kw):
+    return moead(pb, pref=True, ext=False, **_only(kw, "pref", "ext"))
+
+
+def qmeak_pr(pb, **kw):
+    return qmea(pb, pref=True, ops=pb.ops.MA_MUTATIONS, sel="adaptive", ls="ma",
+                **_only(kw, "pref", "ops", "sel", "ls"))
+
+
+def qmeask_no_ls(pb, **kw):
+    return qmea(pb, pref=True, ops=pb.ops.EXT_MUTATIONS, sel="q", ls="none", **kw)
+
+
+def qmeask_no_fw(pb, **kw):
+    return qmea(pb, pref=True, ops=pb.ops.EXT_MUTATIONS, sel="q", ls="sk", fw_sel="random", **kw)
+
+
+def qmeask_no_ql(pb, **kw):
+    return qmea(pb, pref=True, ops=pb.ops.EXT_MUTATIONS, sel="uniform", ls="sk", fw_sel="random", **kw)
+
+
 def _with_pref_mode(mode, fn):
     def run(pb, **kw):
         old = C.PREF_MODE
@@ -531,5 +586,26 @@ ALGORITHMS = {
     "QMEA-SK/-QO": qmeask_no_qo,
 }
 ALGORITHMS.update(TUNING_VARIANTS)
+CONTROL_VARIANTS = {
+    "NSGA-II+PR": nsga2_pr,
+    "NSGA-II+PR+OPS": nsga2_pr_ops,
+    "MOEA/D+PR": moead_pr,
+    "QMEA-K+PR": qmeak_pr,
+    "QMEA-SK/-LS": qmeask_no_ls,
+    "QMEA-SK/-FW": qmeask_no_fw,
+    "QMEA-SK/-QL": qmeask_no_ql,
+}
+ALGORITHMS.update(CONTROL_VARIANTS)
 MAIN = ["NSGA-II", "MOEA/D", "SPEA2", "IMOABC", "QMOEA", "MO-ALNS", "QMEA-K", "QMEA-SK"]
 ABLATION = ["QMEA-SK", "QMEA-SK/-PR", "QMEA-SK/-SK", "QMEA-SK/-QO"]
+FAIRNESS = ["NSGA-II+PR", "NSGA-II+PR+OPS", "MOEA/D+PR", "QMEA-K+PR"]   # control experiment for remark 3
+ABLATION2 = ["QMEA-SK/-LS", "QMEA-SK/-FW", "QMEA-SK/-QL"]             # control experiment for remark 4
+
+
+def base_of(name):
+    """algorithm whose tuned parameters a variant uses: 'NSGA-II+PR' -> 'NSGA-II', 'QMEA-SK/-LS' -> 'QMEA-SK',
+    'MO-ALNS@300' -> 'MO-ALNS'"""
+    name = name.split("@")[0]
+    if name.startswith("QMEA-SK"):
+        return "QMEA-SK"
+    return name.split("+")[0]

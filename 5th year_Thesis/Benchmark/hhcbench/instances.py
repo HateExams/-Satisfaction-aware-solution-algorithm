@@ -207,7 +207,10 @@ def get(name):
     if os.path.exists(path):
         with open(path, encoding="utf8") as fh:
             return json.load(fh)
-    if name.startswith("S"):
+    if name.endswith("-E1"):  # same instance with the binding skill bound E = 1 (review remark 7)
+        raw = dict(get(name[:-3]))
+        raw.update(name=name, E=1.0, source=raw["source"] + "; E = 1")
+    elif name.startswith("S"):
         raw = load_cplex(int(name[1:]))
     elif name in ("M40", "M60", "L80"):
         raw = load_thesis(int(name[1:]))

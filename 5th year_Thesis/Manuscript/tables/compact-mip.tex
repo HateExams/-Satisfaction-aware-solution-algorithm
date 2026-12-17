@@ -1,0 +1,49 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Pareto fronts of the small instances obtained by solving the compact models with HiGHS.}
+\label{tab:compact-mip}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{$E=2$} & \multicolumn{2}{c}{$E=1$} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Instance & Variables & Constraints & Points & Time (s) & Points & Time (s) & Same as exact \\
+\midrule
+S10 & 400 & 440 & 11 & 0.3 & 7 & 0.1 & yes \\
+S15 & 825 & 880 & 11 & 1.0 & 7 & 0.3 & yes \\
+S20 & 1,400 & 1,470 & 16 & 109.8 & 9 & 24.8 & yes \\
+D-S8 & 611 & 764 & 15 & 2.5 & 10 & 0.6 & yes \\
+D-S10 & 766 & 938 & 19 & 7.7 & 16 & 1.6 & yes \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: Variables and constraints of the single-day model~\eqref{eq:f1}--\eqref{eq:capacity} (S10--S20) and the multi-day model~\eqref{eq:md-f1}--\eqref{eq:md-fam} (D-S8, D-S10) before presolve. Points: number of Pareto-optimal points found by the lexicographic $\varepsilon$-constraint method; Time: total wall-clock time of its MIP solves (zero relative gap). Same as exact: the fronts coincide with the exact fronts of Section~\ref{sec:indicators} for both values of $E$.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Extreme points of the larger single-day instances from the compact model (HiGHS, time limit per solve).}
+\label{tab:compact-mip-extremes}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Minimum cost} & \multicolumn{4}{c}{Maximum satisfaction} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Instance & MIP & Bound & Best known & Gap (\%) & MIP & Bound & Best known & Gap (\%) \\
+\midrule
+M40 & 1631.59$^*$ & 1631.59 & 1632.46 & 0.05 & 36.5$^*$ & 36.5 & 36.5 & 0.00 \\
+M60 & 2465.81 & 2296.08 & 2377.19 & 3.41 & 60.0$^*$ & 60.0 & 60.0 & 0.00 \\
+L80 & 3563.04 & 3022.17 & 3141.06 & 3.79 & 90.5 & 101.5 & 99.5 & 2.01 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: Each extreme point solved separately by HiGHS with a time limit of 30 minutes. MIP: best solution found by the solver ($^*$: proven optimal). Bound: best bound of the solver (lower bound on the cost, upper bound on the satisfaction). Best known: minimum cost and maximum satisfaction over all runs of all algorithms (Section~\ref{sec:results-sd}). Gap: distance of the best known value from the bound in \% of the best known value, an upper bound on its distance from the optimum.
+\end{minipage}
+\end{table}

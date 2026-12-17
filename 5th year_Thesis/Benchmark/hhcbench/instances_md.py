@@ -78,7 +78,10 @@ def get(name):
     if os.path.exists(path):
         with open(path, encoding="utf8") as fh:
             return json.load(fh)
-    if name in MD_BASE or name in MD_TUNING:
+    if name.endswith("-E1"):  # same instance with the binding skill bound E = 1 (review remark 7)
+        raw = dict(get(name[:-3]))
+        raw.update(E=1.0, source=raw["source"] + "; E = 1")
+    elif name in MD_BASE or name in MD_TUNING:
         raw = from_single_day(*(MD_BASE.get(name) or MD_TUNING[name]))
     elif name.startswith("GLA"):
         from . import glasgow

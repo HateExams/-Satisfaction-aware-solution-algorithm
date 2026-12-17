@@ -1,0 +1,47 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{HV ratio of the baselines with and without the preference-guided repair (single-day instances).}
+\label{tab:control-fair-sd}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Instance & NSGA-II & \shortstack{NSGA-II\\+PR} & \shortstack{NSGA-II\\+PR+OPS} & MOEA/D & \shortstack{MOEA/D\\+PR} & QMEA-K & \shortstack{QMEA-K\\+PR} & MO-ALNS & QMEA-SK \\
+\midrule
+S10 & 0.994$^{-}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.998$^{-}$ & \textbf{1.000}$^{\approx}$ & 0.994$^{-}$ & \textbf{1.000}$^{\approx}$ & 0.995$^{-}$ & \textbf{1.000}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.003)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.003)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.003)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.004)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ \\
+\addlinespace
+S15 & 0.999$^{\approx}$ & 0.999$^{\approx}$ & 0.999$^{\approx}$ & \textbf{1.000}$^{+}$ & \textbf{1.000}$^{+}$ & 0.999$^{\approx}$ & 0.999$^{\approx}$ & 0.979$^{-}$ & 0.999$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.005)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ \\
+\addlinespace
+S20 & 0.987$^{-}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{+}$ & 0.989$^{-}$ & 0.999$^{\approx}$ & 0.992$^{-}$ & \textbf{1.000}$^{\approx}$ & 0.978$^{-}$ & 0.999$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.006)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.005)}$^{\phantom{\approx}}$ & {\footnotesize (0.002)}$^{\phantom{\approx}}$ & {\footnotesize (0.006)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.019)}$^{\phantom{\approx}}$ & {\footnotesize (0.002)}$^{\phantom{\approx}}$ \\
+\addlinespace
+M40 & 0.947$^{\approx}$ & 0.941$^{\approx}$ & \textbf{0.963}$^{\approx}$ & 0.948$^{\approx}$ & 0.947$^{\approx}$ & 0.936$^{-}$ & 0.935$^{-}$ & 0.938$^{-}$ & 0.952$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.028)}$^{\phantom{\approx}}$ & {\footnotesize (0.021)}$^{\phantom{\approx}}$ & {\footnotesize (0.018)}$^{\phantom{\approx}}$ & {\footnotesize (0.026)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ & {\footnotesize (0.022)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ & {\footnotesize (0.017)}$^{\phantom{\approx}}$ & {\footnotesize (0.019)}$^{\phantom{\approx}}$ \\
+\addlinespace
+M60 & 0.891$^{\approx}$ & 0.906$^{+}$ & 0.907$^{+}$ & 0.890$^{\approx}$ & \textbf{0.911}$^{+}$ & 0.883$^{\approx}$ & 0.880$^{\approx}$ & 0.878$^{\approx}$ & 0.882$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.026)}$^{\phantom{\approx}}$ & {\footnotesize (0.031)}$^{\phantom{\approx}}$ & {\footnotesize (0.032)}$^{\phantom{\approx}}$ & {\footnotesize (0.022)}$^{\phantom{\approx}}$ & {\footnotesize (0.027)}$^{\phantom{\approx}}$ & {\footnotesize (0.029)}$^{\phantom{\approx}}$ & {\footnotesize (0.034)}$^{\phantom{\approx}}$ & {\footnotesize (0.013)}$^{\phantom{\approx}}$ & {\footnotesize (0.027)}$^{\phantom{\approx}}$ \\
+\addlinespace
+L80 & 0.887$^{-}$ & 0.938$^{\approx}$ & \textbf{0.941}$^{\approx}$ & 0.892$^{-}$ & 0.936$^{\approx}$ & 0.862$^{-}$ & 0.913$^{-}$ & 0.914$^{-}$ & 0.931$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.026)}$^{\phantom{\approx}}$ & {\footnotesize (0.017)}$^{\phantom{\approx}}$ & {\footnotesize (0.019)}$^{\phantom{\approx}}$ & {\footnotesize (0.022)}$^{\phantom{\approx}}$ & {\footnotesize (0.018)}$^{\phantom{\approx}}$ & {\footnotesize (0.032)}$^{\phantom{\approx}}$ & {\footnotesize (0.021)}$^{\phantom{\approx}}$ & {\footnotesize (0.012)}$^{\phantom{\approx}}$ & {\footnotesize (0.018)}$^{\phantom{\approx}}$ \\
+\addlinespace
+G100 & 0.831$^{-}$ & 0.922$^{\approx}$ & \textbf{0.927}$^{\approx}$ & 0.831$^{-}$ & 0.898$^{\approx}$ & 0.769$^{-}$ & 0.885$^{-}$ & 0.904$^{\approx}$ & 0.911$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.038)}$^{\phantom{\approx}}$ & {\footnotesize (0.022)}$^{\phantom{\approx}}$ & {\footnotesize (0.028)}$^{\phantom{\approx}}$ & {\footnotesize (0.033)}$^{\phantom{\approx}}$ & {\footnotesize (0.029)}$^{\phantom{\approx}}$ & {\footnotesize (0.038)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ & {\footnotesize (0.026)}$^{\phantom{\approx}}$ & {\footnotesize (0.025)}$^{\phantom{\approx}}$ \\
+\addlinespace
+G150 & 0.870$^{-}$ & 0.939$^{-}$ & \textbf{0.954}$^{\approx}$ & 0.875$^{-}$ & 0.927$^{-}$ & 0.814$^{-}$ & 0.923$^{-}$ & 0.916$^{-}$ & 0.952$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.018)}$^{\phantom{\approx}}$ & {\footnotesize (0.013)}$^{\phantom{\approx}}$ & {\footnotesize (0.013)}$^{\phantom{\approx}}$ & {\footnotesize (0.018)}$^{\phantom{\approx}}$ & {\footnotesize (0.015)}$^{\phantom{\approx}}$ & {\footnotesize (0.021)}$^{\phantom{\approx}}$ & {\footnotesize (0.013)}$^{\phantom{\approx}}$ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ \\
+\addlinespace
+G200 & 0.839$^{-}$ & 0.955$^{\approx}$ & 0.956$^{\approx}$ & 0.859$^{-}$ & 0.941$^{-}$ & 0.784$^{-}$ & 0.917$^{-}$ & 0.919$^{-}$ & \textbf{0.958}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.028)}$^{\phantom{\approx}}$ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ & {\footnotesize (0.016)}$^{\phantom{\approx}}$ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ & {\footnotesize (0.016)}$^{\phantom{\approx}}$ & {\footnotesize (0.009)}$^{\phantom{\approx}}$ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ \\
+\midrule
+$+/-/\approx$ & 0/6/3$^{\phantom{\approx}}$ & 1/1/7$^{\phantom{\approx}}$ & 2/0/7$^{\phantom{\approx}}$ & 1/6/2$^{\phantom{\approx}}$ & 2/2/5$^{\phantom{\approx}}$ & 0/7/2$^{\phantom{\approx}}$ & 0/5/4$^{\phantom{\approx}}$ & 0/7/2$^{\phantom{\approx}}$ & --$^{\phantom{\approx}}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: +PR: the algorithm with the preference-guided repair C1; +OPS: with the extended mutation pool of QMEA-SK. Tuned parameters of the base algorithm, 20 runs, budget $1200|I|$.
+\end{minipage}
+\end{table}

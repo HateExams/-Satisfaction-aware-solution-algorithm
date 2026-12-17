@@ -1,0 +1,44 @@
+\begin{table}[H]
+\centering
+\small
+\caption{HV ratio of the baselines with the preference-guided repair at the CPU time of QMEA-SK (multi-day instances).}
+\label{tab:control-fair-time-md}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Instance & \shortstack{NSGA-II\\+PR} & \shortstack{NSGA-II\\+PR+OPS} & \shortstack{MOEA/D\\+PR} & \shortstack{QMEA-K\\+PR} & QMEA-SK \\
+\midrule
+D-S8 & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.999$^{\approx}$ & 0.996$^{-}$ & \textbf{1.000}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.004)}$^{\phantom{\approx}}$ & {\footnotesize (0.008)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-S10 & 0.996$^{\approx}$ & \textbf{0.997}$^{\approx}$ & 0.995$^{\approx}$ & 0.993$^{\approx}$ & 0.996$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.006)}$^{\phantom{\approx}}$ & {\footnotesize (0.004)}$^{\phantom{\approx}}$ & {\footnotesize (0.007)}$^{\phantom{\approx}}$ & {\footnotesize (0.012)}$^{\phantom{\approx}}$ & {\footnotesize (0.005)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-M40 & \textbf{0.935}$^{\approx}$ & 0.931$^{\approx}$ & 0.923$^{\approx}$ & 0.916$^{-}$ & 0.934$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.018)}$^{\phantom{\approx}}$ & {\footnotesize (0.019)}$^{\phantom{\approx}}$ & {\footnotesize (0.030)}$^{\phantom{\approx}}$ & {\footnotesize (0.022)}$^{\phantom{\approx}}$ & {\footnotesize (0.016)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-M60 & 0.927$^{\approx}$ & \textbf{0.929}$^{\approx}$ & 0.918$^{\approx}$ & 0.906$^{\approx}$ & 0.921$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.029)}$^{\phantom{\approx}}$ & {\footnotesize (0.023)}$^{\phantom{\approx}}$ & {\footnotesize (0.020)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-L80 & 0.953$^{-}$ & \textbf{0.960}$^{\approx}$ & 0.951$^{-}$ & 0.936$^{-}$ & \textbf{0.959}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.009)}$^{\phantom{\approx}}$ & {\footnotesize (0.013)}$^{\phantom{\approx}}$ & {\footnotesize (0.009)}$^{\phantom{\approx}}$ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ & {\footnotesize (0.008)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-G100 & 0.958$^{-}$ & 0.963$^{\approx}$ & 0.952$^{-}$ & 0.932$^{-}$ & \textbf{0.964}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ & {\footnotesize (0.007)}$^{\phantom{\approx}}$ \\
+\addlinespace
+GLA-20 & 0.967$^{-}$ & 0.978$^{\approx}$ & 0.957$^{-}$ & 0.950$^{-}$ & \textbf{0.980}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.009)}$^{\phantom{\approx}}$ & {\footnotesize (0.007)}$^{\phantom{\approx}}$ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ & {\footnotesize (0.021)}$^{\phantom{\approx}}$ & {\footnotesize (0.007)}$^{\phantom{\approx}}$ \\
+\addlinespace
+GLA-40 & 0.949$^{-}$ & \textbf{0.969}$^{\approx}$ & 0.936$^{-}$ & 0.914$^{-}$ & 0.968$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.015)}$^{\phantom{\approx}}$ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ & {\footnotesize (0.013)}$^{\phantom{\approx}}$ & {\footnotesize (0.017)}$^{\phantom{\approx}}$ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ \\
+\midrule
+$+/-/\approx$ & 0/4/4$^{\phantom{\approx}}$ & 0/0/8$^{\phantom{\approx}}$ & 0/4/4$^{\phantom{\approx}}$ & 0/6/2$^{\phantom{\approx}}$ & --$^{\phantom{\approx}}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: Each +PR variant read at the checkpoint (5\% steps) closest to the ratio of the mean CPU time of QMEA-SK to its own on the instance; a variant faster than QMEA-SK keeps its full run.
+\end{minipage}
+\end{table}

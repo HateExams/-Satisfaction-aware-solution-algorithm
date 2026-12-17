@@ -1,0 +1,25 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Friedman average ranks and Holm-adjusted $p$-values: HV ratio of the baselines with the preference-guided repair at the CPU time of QMEA-SK.}
+\label{tab:control-fair-time-ranks}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Single-day instances} & \multicolumn{2}{c}{Multi-day instances} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Algorithm & Rank & $p$ (Holm) & Rank & $p$ (Holm) \\
+\midrule
+NSGA-II+PR+OPS & 2.61 & 1.000 & 1.62 & 1.000 \\
+QMEA-SK & 2.83 & -- & 2.00 & -- \\
+NSGA-II+PR & 2.61 & 1.000 & 2.38 & 0.594 \\
+MOEA/D+PR & 2.78 & 1.000 & 4.00 & 0.031 \\
+QMEA-K+PR & 4.17 & 0.156 & 5.00 & 0.031 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.9\linewidth}
+\footnotesize
+Notes: Ranks are computed per instance on the mean value (1 = best) and averaged over the instances. Friedman test, single-day: $\chi^2=6.64$, $p=0.156$; multi-day: $\chi^2=27.18$, $p<0.001$. The $p$-values compare QMEA-SK with each algorithm by the Wilcoxon signed-rank test on the per-instance means, with Holm's correction.
+\end{minipage}
+\end{table}

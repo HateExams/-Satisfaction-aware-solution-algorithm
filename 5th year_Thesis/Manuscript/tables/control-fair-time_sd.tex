@@ -1,0 +1,47 @@
+\begin{table}[H]
+\centering
+\small
+\caption{HV ratio of the baselines with the preference-guided repair at the CPU time of QMEA-SK (single-day instances).}
+\label{tab:control-fair-time-sd}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Instance & \shortstack{NSGA-II\\+PR} & \shortstack{NSGA-II\\+PR+OPS} & \shortstack{MOEA/D\\+PR} & \shortstack{QMEA-K\\+PR} & QMEA-SK \\
+\midrule
+S10 & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ \\
+\addlinespace
+S15 & 0.999$^{\approx}$ & 0.999$^{\approx}$ & \textbf{1.000}$^{+}$ & 0.999$^{\approx}$ & 0.999$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ & {\footnotesize (0.001)}$^{\phantom{\approx}}$ \\
+\addlinespace
+S20 & \textbf{1.000}$^{\approx}$ & \textbf{1.000}$^{+}$ & 0.999$^{\approx}$ & \textbf{1.000}$^{\approx}$ & 0.999$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.002)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.002)}$^{\phantom{\approx}}$ \\
+\addlinespace
+M40 & 0.940$^{\approx}$ & \textbf{0.961}$^{\approx}$ & 0.946$^{\approx}$ & 0.935$^{-}$ & 0.952$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.021)}$^{\phantom{\approx}}$ & {\footnotesize (0.018)}$^{\phantom{\approx}}$ & {\footnotesize (0.025)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ & {\footnotesize (0.019)}$^{\phantom{\approx}}$ \\
+\addlinespace
+M60 & 0.900$^{\approx}$ & 0.899$^{\approx}$ & \textbf{0.907}$^{+}$ & 0.880$^{\approx}$ & 0.882$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.032)}$^{\phantom{\approx}}$ & {\footnotesize (0.031)}$^{\phantom{\approx}}$ & {\footnotesize (0.029)}$^{\phantom{\approx}}$ & {\footnotesize (0.034)}$^{\phantom{\approx}}$ & {\footnotesize (0.027)}$^{\phantom{\approx}}$ \\
+\addlinespace
+L80 & 0.929$^{\approx}$ & 0.933$^{\approx}$ & \textbf{0.934}$^{\approx}$ & 0.913$^{-}$ & 0.931$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.021)}$^{\phantom{\approx}}$ & {\footnotesize (0.019)}$^{\phantom{\approx}}$ & {\footnotesize (0.017)}$^{\phantom{\approx}}$ & {\footnotesize (0.021)}$^{\phantom{\approx}}$ & {\footnotesize (0.018)}$^{\phantom{\approx}}$ \\
+\addlinespace
+G100 & 0.912$^{\approx}$ & \textbf{0.916}$^{\approx}$ & 0.896$^{\approx}$ & 0.885$^{-}$ & 0.911$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.025)}$^{\phantom{\approx}}$ & {\footnotesize (0.030)}$^{\phantom{\approx}}$ & {\footnotesize (0.029)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ & {\footnotesize (0.025)}$^{\phantom{\approx}}$ \\
+\addlinespace
+G150 & 0.928$^{-}$ & 0.939$^{-}$ & 0.927$^{-}$ & 0.923$^{-}$ & \textbf{0.952}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.013)}$^{\phantom{\approx}}$ & {\footnotesize (0.014)}$^{\phantom{\approx}}$ & {\footnotesize (0.015)}$^{\phantom{\approx}}$ & {\footnotesize (0.013)}$^{\phantom{\approx}}$ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ \\
+\addlinespace
+G200 & 0.940$^{-}$ & 0.937$^{-}$ & 0.941$^{-}$ & 0.915$^{-}$ & \textbf{0.958}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ & {\footnotesize (0.013)}$^{\phantom{\approx}}$ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ & {\footnotesize (0.016)}$^{\phantom{\approx}}$ & {\footnotesize (0.010)}$^{\phantom{\approx}}$ \\
+\midrule
+$+/-/\approx$ & 0/2/7$^{\phantom{\approx}}$ & 1/2/6$^{\phantom{\approx}}$ & 2/2/5$^{\phantom{\approx}}$ & 0/5/4$^{\phantom{\approx}}$ & --$^{\phantom{\approx}}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: Each +PR variant read at the checkpoint (5\% steps) closest to the ratio of the mean CPU time of QMEA-SK to its own on the instance; a variant faster than QMEA-SK keeps its full run.
+\end{minipage}
+\end{table}

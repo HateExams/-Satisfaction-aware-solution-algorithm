@@ -11,3 +11,6 @@
 # Python caches
 __pycache__/
 *.pyc
+
+# scratch output of control_experiments.py --quick
+results_quick_control/

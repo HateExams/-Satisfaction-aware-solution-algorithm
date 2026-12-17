@@ -1,0 +1,3024 @@
+{
+ "S10": {
+  "kind": "front",
+  "size": {
+   "variables": 400,
+   "binaries": 370,
+   "constraints": 440,
+   "nonzeros": 1684
+  },
+  "points": [
+   {
+    "cost": 452.6468329358351,
+    "sat": 3.0,
+    "routes": {
+     "1": [
+      3,
+      10,
+      8
+     ],
+     "2": [
+      4,
+      5,
+      7
+     ],
+     "3": [
+      9,
+      1,
+      2,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 457.1207692764462,
+    "sat": 3.5,
+    "routes": {
+     "1": [
+      3,
+      10
+     ],
+     "2": [
+      4,
+      8,
+      7,
+      5
+     ],
+     "3": [
+      9,
+      1,
+      2,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 465.7280784902835,
+    "sat": 4.0,
+    "routes": {
+     "1": [
+      3,
+      1,
+      8
+     ],
+     "2": [
+      10,
+      4,
+      5,
+      7
+     ],
+     "3": [
+      9,
+      2,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 501.0516066134063,
+    "sat": 4.5,
+    "routes": {
+     "1": [
+      3,
+      1,
+      8,
+      2
+     ],
+     "2": [
+      10,
+      4,
+      5,
+      7
+     ],
+     "3": [
+      9,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 501.80359370320974,
+    "sat": 5.0,
+    "routes": {
+     "1": [
+      3,
+      10,
+      8
+     ],
+     "2": [
+      4,
+      2,
+      5,
+      7
+     ],
+     "3": [
+      9,
+      1,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 519.3095746622845,
+    "sat": 5.5,
+    "routes": {
+     "1": [
+      3,
+      10,
+      1,
+      8
+     ],
+     "2": [
+      4,
+      2,
+      5,
+      7
+     ],
+     "3": [
+      9,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 609.9174798196836,
+    "sat": 6.0,
+    "routes": {
+     "1": [
+      3,
+      9,
+      1,
+      8
+     ],
+     "2": [
+      4,
+      2,
+      5,
+      7
+     ],
+     "3": [
+      6
+     ]
+    }
+   },
+   {
+    "cost": 665.940006059161,
+    "sat": 6.5,
+    "routes": {
+     "1": [
+      3,
+      9,
+      1,
+      8
+     ],
+     "2": [
+      10,
+      4,
+      2,
+      5
+     ],
+     "3": [
+      6
+     ]
+    }
+   },
+   {
+    "cost": 764.6110140771383,
+    "sat": 7.0,
+    "routes": {
+     "1": [
+      3,
+      9,
+      1,
+      8
+     ],
+     "2": [
+      4,
+      2,
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 826.1783644682624,
+    "sat": 7.5,
+    "routes": {
+     "1": [
+      3,
+      9,
+      1,
+      8
+     ],
+     "2": [
+      10,
+      2,
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 952.0893765466462,
+    "sat": 8.0,
+    "routes": {
+     "1": [
+      9,
+      1,
+      8
+     ],
+     "2": [
+      3,
+      10,
+      2,
+      6
+     ]
+    }
+   }
+  ],
+  "solves": [
+   {
+    "stage": 1,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.00997161865234375,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -397.3531670641649
+   },
+   {
+    "stage": 2,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.0064165592193603516,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -3.0
+   },
+   {
+    "stage": 1,
+    "eps": 3.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.0042285919189453125,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -392.87923072355375
+   },
+   {
+    "stage": 2,
+    "eps": 3.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.005978107452392578,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -3.5
+   },
+   {
+    "stage": 1,
+    "eps": 4.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.004115104675292969,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -384.2719215097166
+   },
+   {
+    "stage": 2,
+    "eps": 4.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.005876302719116211,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -4.0
+   },
+   {
+    "stage": 1,
+    "eps": 4.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.04593324661254883,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -348.9483933865937
+   },
+   {
+    "stage": 2,
+    "eps": 4.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.0663595199584961,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -4.5
+   },
+   {
+    "stage": 1,
+    "eps": 5.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.007016181945800781,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -348.1964062967903
+   },
+   {
+    "stage": 2,
+    "eps": 5.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.010339975357055664,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -5.0
+   },
+   {
+    "stage": 1,
+    "eps": 5.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.007077217102050781,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -330.6904253377155
+   },
+   {
+    "stage": 2,
+    "eps": 5.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.007325410842895508,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -5.5
+   },
+   {
+    "stage": 1,
+    "eps": 6.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.007600307464599609,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -240.0825201803167
+   },
+   {
+    "stage": 2,
+    "eps": 6.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.01717853546142578,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -6.0
+   },
+   {
+    "stage": 1,
+    "eps": 6.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.008385896682739258,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -184.0599939408391
+   },
+   {
+    "stage": 2,
+    "eps": 6.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.007569551467895508,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -6.5
+   },
+   {
+    "stage": 1,
+    "eps": 7.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.008764982223510742,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -85.38898592286176
+   },
+   {
+    "stage": 2,
+    "eps": 7.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.008053779602050781,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -7.0
+   },
+   {
+    "stage": 1,
+    "eps": 7.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.007005929946899414,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -23.821635531737634
+   },
+   {
+    "stage": 2,
+    "eps": 7.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.005663871765136719,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -7.5
+   },
+   {
+    "stage": 1,
+    "eps": 8.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.005242586135864258,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": 102.08937654664618
+   },
+   {
+    "stage": 2,
+    "eps": 8.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.004064798355102539,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -8.0
+   },
+   {
+    "stage": 1,
+    "eps": 8.5,
+    "status": 2,
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "time_s": 0.0017337799072265625,
+    "nodes": 0,
+    "gap": null,
+    "bound": null
+   }
+  ],
+  "total_time_s": 0.26190185546875,
+  "time_limit_s": 3600.0,
+  "identical_to_exact_front": true
+ },
+ "S10-E1": {
+  "kind": "front",
+  "size": {
+   "variables": 400,
+   "binaries": 370,
+   "constraints": 440,
+   "nonzeros": 1684
+  },
+  "points": [
+   {
+    "cost": 452.6468329358351,
+    "sat": 3.0,
+    "routes": {
+     "1": [
+      3,
+      10,
+      8
+     ],
+     "2": [
+      4,
+      5,
+      7
+     ],
+     "3": [
+      9,
+      1,
+      2,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 457.1207692764462,
+    "sat": 4.0,
+    "routes": {
+     "1": [
+      3,
+      10
+     ],
+     "2": [
+      4,
+      8,
+      7,
+      5
+     ],
+     "3": [
+      9,
+      1,
+      2,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 465.7280784902835,
+    "sat": 5.0,
+    "routes": {
+     "1": [
+      3,
+      1,
+      8
+     ],
+     "2": [
+      10,
+      4,
+      5,
+      7
+     ],
+     "3": [
+      9,
+      2,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 501.0516066134063,
+    "sat": 6.0,
+    "routes": {
+     "1": [
+      3,
+      1,
+      8,
+      2
+     ],
+     "2": [
+      10,
+      4,
+      5,
+      7
+     ],
+     "3": [
+      9,
+      6
+     ]
+    }
+   },
+   {
+    "cost": 570.2147889968019,
+    "sat": 7.0,
+    "routes": {
+     "1": [
+      9,
+      1,
+      8,
+      2
+     ],
+     "2": [
+      10,
+      4,
+      5,
+      7
+     ],
+     "3": [
+      6
+     ]
+    }
+   },
+   {
+    "cost": 640.438611434597,
+    "sat": 8.0,
+    "routes": {
+     "1": [
+      9,
+      1,
+      8,
+      2
+     ],
+     "2": [
+      3,
+      10,
+      4,
+      5
+     ],
+     "3": [
+      6
+     ]
+    }
+   },
+   {
+    "cost": 787.0840053734969,
+    "sat": 9.0,
+    "routes": {
+     "1": [
+      1,
+      9,
+      2
+     ],
+     "2": [
+      3,
+      10,
+      8,
+      5
+     ],
+     "3": [
+      6
+     ]
+    }
+   }
+  ],
+  "solves": [
+   {
+    "stage": 1,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.002979278564453125,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -397.35316706416495
+   },
+   {
+    "stage": 2,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.002933979034423828,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -3.0
+   },
+   {
+    "stage": 1,
+    "eps": 4.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.0031020641326904297,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -392.87923072355375
+   },
+   {
+    "stage": 2,
+    "eps": 4.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.003033876419067383,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -4.0
+   },
+   {
+    "stage": 1,
+    "eps": 5.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.004212856292724609,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -384.2719215097166
+   },
+   {
+    "stage": 2,
+    "eps": 5.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.0038132667541503906,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -5.0
+   },
+   {
+    "stage": 1,
+    "eps": 6.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.00726008415222168,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -348.94839338659375
+   },
+   {
+    "stage": 2,
+    "eps": 6.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.005270242691040039,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -6.0
+   },
+   {
+    "stage": 1,
+    "eps": 7.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.005541801452636719,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -279.7852110031982
+   },
+   {
+    "stage": 2,
+    "eps": 7.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.006622791290283203,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -7.0
+   },
+   {
+    "stage": 1,
+    "eps": 8.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.0044629573822021484,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -209.5613885654031
+   },
+   {
+    "stage": 2,
+    "eps": 8.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.003822803497314453,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -8.0
+   },
+   {
+    "stage": 1,
+    "eps": 9.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.0038781166076660156,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -62.915994626503114
+   },
+   {
+    "stage": 2,
+    "eps": 9.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.0036668777465820312,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -9.0
+   },
+   {
+    "stage": 1,
+    "eps": 10.0,
+    "status": 2,
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "time_s": 0.0015060901641845703,
+    "nodes": 0,
+    "gap": null,
+    "bound": null
+   }
+  ],
+  "total_time_s": 0.062107086181640625,
+  "time_limit_s": 3600.0,
+  "identical_to_exact_front": true
+ },
+ "S15": {
+  "kind": "front",
+  "size": {
+   "variables": 825,
+   "binaries": 780,
+   "constraints": 880,
+   "nonzeros": 3593
+  },
+  "points": [
+   {
+    "cost": 760.4539260932133,
+    "sat": 6.5,
+    "routes": {
+     "1": [
+      3,
+      15,
+      8,
+      12
+     ],
+     "2": [
+      10,
+      4,
+      5,
+      7,
+      14
+     ],
+     "3": [
+      9,
+      1,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 785.1817937112763,
+    "sat": 7.0,
+    "routes": {
+     "1": [
+      3,
+      15,
+      8,
+      2,
+      12
+     ],
+     "2": [
+      10,
+      4,
+      5,
+      7,
+      14
+     ],
+     "3": [
+      9,
+      1,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 794.5959542661873,
+    "sat": 7.5,
+    "routes": {
+     "1": [
+      3,
+      10,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      9,
+      1,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 800.1191218488874,
+    "sat": 8.0,
+    "routes": {
+     "1": [
+      3,
+      10,
+      1,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      9,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 876.1467871587164,
+    "sat": 8.5,
+    "routes": {
+     "1": [
+      3,
+      10,
+      9,
+      2,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      1,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 950.6692788876636,
+    "sat": 9.0,
+    "routes": {
+     "1": [
+      3,
+      10,
+      9,
+      2,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      8,
+      5,
+      14
+     ],
+     "3": [
+      1,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 953.5206580048396,
+    "sat": 9.5,
+    "routes": {
+     "1": [
+      3,
+      10,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      2,
+      14,
+      5
+     ],
+     "3": [
+      9,
+      1,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 971.0266389639144,
+    "sat": 10.0,
+    "routes": {
+     "1": [
+      3,
+      10,
+      1,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      2,
+      14,
+      5
+     ],
+     "3": [
+      9,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1061.6345441213132,
+    "sat": 10.5,
+    "routes": {
+     "1": [
+      3,
+      9,
+      1,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      2,
+      14,
+      5
+     ],
+     "3": [
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1129.7273791027017,
+    "sat": 11.0,
+    "routes": {
+     "1": [
+      3,
+      9,
+      1,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      10,
+      15,
+      2,
+      14
+     ],
+     "3": [
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1237.3146335422869,
+    "sat": 11.5,
+    "routes": {
+     "1": [
+      3,
+      9,
+      1,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      2,
+      14,
+      6
+     ],
+     "3": [
+      11
+     ]
+    }
+   }
+  ],
+  "solves": [
+   {
+    "stage": 1,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.048009634017944336,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -389.54607390678655
+   },
+   {
+    "stage": 2,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.051403045654296875,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -6.500000000000001
+   },
+   {
+    "stage": 1,
+    "eps": 7.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.05727863311767578,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -364.8182062887236
+   },
+   {
+    "stage": 2,
+    "eps": 7.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.18628811836242676,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -7.000000706289817
+   },
+   {
+    "stage": 1,
+    "eps": 7.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.0313565731048584,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -355.40404573381255
+   },
+   {
+    "stage": 2,
+    "eps": 7.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.021766185760498047,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -7.500000000000001
+   },
+   {
+    "stage": 1,
+    "eps": 8.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.012757539749145508,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -349.88087815111254
+   },
+   {
+    "stage": 2,
+    "eps": 8.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.01285099983215332,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -8.0
+   },
+   {
+    "stage": 1,
+    "eps": 8.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.03679156303405762,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -273.85321284128344
+   },
+   {
+    "stage": 2,
+    "eps": 8.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.03977489471435547,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -8.5
+   },
+   {
+    "stage": 1,
+    "eps": 9.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.08450651168823242,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -199.33072111233744
+   },
+   {
+    "stage": 2,
+    "eps": 9.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.20206689834594727,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -9.000000000000485
+   },
+   {
+    "stage": 1,
+    "eps": 9.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.01737523078918457,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -196.47934199516038
+   },
+   {
+    "stage": 2,
+    "eps": 9.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.019536495208740234,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -9.5
+   },
+   {
+    "stage": 1,
+    "eps": 10.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.01575756072998047,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -178.97336103608552
+   },
+   {
+    "stage": 2,
+    "eps": 10.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.01371002197265625,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -10.0
+   },
+   {
+    "stage": 1,
+    "eps": 10.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.020737171173095703,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -88.36545587868652
+   },
+   {
+    "stage": 2,
+    "eps": 10.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.030605792999267578,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -10.5
+   },
+   {
+    "stage": 1,
+    "eps": 11.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.013519763946533203,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -20.27262089729812
+   },
+   {
+    "stage": 2,
+    "eps": 11.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.012904644012451172,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": -11.0
+   },
+   {
+    "stage": 1,
+    "eps": 11.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.01633596420288086,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": 87.31463354228711
+   },
+   {
+    "stage": 2,
+    "eps": 11.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.020834684371948242,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -11.5
+   },
+   {
+    "stage": 1,
+    "eps": 12.0,
+    "status": 2,
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "time_s": 0.008148431777954102,
+    "nodes": 0,
+    "gap": null,
+    "bound": null
+   }
+  ],
+  "total_time_s": 0.9743163585662842,
+  "time_limit_s": 3600.0,
+  "identical_to_exact_front": true
+ },
+ "S15-E1": {
+  "kind": "front",
+  "size": {
+   "variables": 825,
+   "binaries": 780,
+   "constraints": 880,
+   "nonzeros": 3593
+  },
+  "points": [
+   {
+    "cost": 760.4539260932133,
+    "sat": 7.0,
+    "routes": {
+     "1": [
+      3,
+      15,
+      8,
+      12
+     ],
+     "2": [
+      10,
+      4,
+      5,
+      7,
+      14
+     ],
+     "3": [
+      9,
+      1,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 785.1817937112763,
+    "sat": 8.0,
+    "routes": {
+     "1": [
+      3,
+      15,
+      8,
+      2,
+      12
+     ],
+     "2": [
+      10,
+      4,
+      5,
+      7,
+      14
+     ],
+     "3": [
+      9,
+      1,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 800.1191218488874,
+    "sat": 9.0,
+    "routes": {
+     "1": [
+      3,
+      10,
+      1,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      9,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 876.1467871587164,
+    "sat": 10.0,
+    "routes": {
+     "1": [
+      3,
+      10,
+      9,
+      2,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      1,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 950.6692788876636,
+    "sat": 11.0,
+    "routes": {
+     "1": [
+      3,
+      10,
+      9,
+      2,
+      12
+     ],
+     "2": [
+      4,
+      15,
+      8,
+      5,
+      14
+     ],
+     "3": [
+      1,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1023.4165274466011,
+    "sat": 12.0,
+    "routes": {
+     "1": [
+      3,
+      1,
+      9,
+      2,
+      12
+     ],
+     "2": [
+      4,
+      10,
+      15,
+      5,
+      14
+     ],
+     "3": [
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1125.0089968029538,
+    "sat": 13.0,
+    "routes": {
+     "1": [
+      9,
+      1,
+      8,
+      2,
+      12
+     ],
+     "2": [
+      3,
+      4,
+      10,
+      15,
+      14
+     ],
+     "3": [
+      6,
+      11
+     ]
+    }
+   }
+  ],
+  "solves": [
+   {
+    "stage": 1,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.026313304901123047,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -389.5460739067865
+   },
+   {
+    "stage": 2,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.09102082252502441,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -7.000000000000003
+   },
+   {
+    "stage": 1,
+    "eps": 8.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.025714635848999023,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -364.8182062887235
+   },
+   {
+    "stage": 2,
+    "eps": 8.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.06642317771911621,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -8.000000000000004
+   },
+   {
+    "stage": 1,
+    "eps": 9.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.008361577987670898,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -349.88087815111254
+   },
+   {
+    "stage": 2,
+    "eps": 9.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.01086282730102539,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -9.000000000000004
+   },
+   {
+    "stage": 1,
+    "eps": 10.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.008955717086791992,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -273.85321284128344
+   },
+   {
+    "stage": 2,
+    "eps": 10.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.010669469833374023,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -10.000000000000004
+   },
+   {
+    "stage": 1,
+    "eps": 11.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.011339902877807617,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -199.33072111233616
+   },
+   {
+    "stage": 2,
+    "eps": 11.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.018044710159301758,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -11.000000000000002
+   },
+   {
+    "stage": 1,
+    "eps": 12.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.0076181888580322266,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -126.58347255339885
+   },
+   {
+    "stage": 2,
+    "eps": 12.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.008130788803100586,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -12.000000000000002
+   },
+   {
+    "stage": 1,
+    "eps": 13.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.009156942367553711,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -24.991003197046183
+   },
+   {
+    "stage": 2,
+    "eps": 13.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.00825190544128418,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -13.000000000000002
+   },
+   {
+    "stage": 1,
+    "eps": 14.0,
+    "status": 2,
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "time_s": 0.003831624984741211,
+    "nodes": 0,
+    "gap": null,
+    "bound": null
+   }
+  ],
+  "total_time_s": 0.3146955966949463,
+  "time_limit_s": 3600.0,
+  "identical_to_exact_front": true
+ },
+ "S20": {
+  "kind": "front",
+  "size": {
+   "variables": 1400,
+   "binaries": 1340,
+   "constraints": 1470,
+   "nonzeros": 6264
+  },
+  "points": [
+   {
+    "cost": 1025.3606476805771,
+    "sat": 8.5,
+    "routes": {
+     "1": [
+      3,
+      17,
+      15,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      10,
+      18,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1025.6588317075343,
+    "sat": 9.5,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      15,
+      12
+     ],
+     "2": [
+      4,
+      20,
+      18,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1039.083118953803,
+    "sat": 11.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      9,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      20,
+      18,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1082.110601920309,
+    "sat": 11.5,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      15,
+      12
+     ],
+     "2": [
+      20,
+      4,
+      16,
+      18,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      9,
+      1,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1097.8435451788816,
+    "sat": 12.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      9,
+      8,
+      12
+     ],
+     "2": [
+      20,
+      4,
+      16,
+      18,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1111.1643999663784,
+    "sat": 12.5,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      9,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      20,
+      15,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1130.8899075000022,
+    "sat": 13.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      15,
+      8,
+      12
+     ],
+     "2": [
+      20,
+      10,
+      4,
+      2,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      9,
+      1,
+      16,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1155.0039019933536,
+    "sat": 13.5,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      9,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      20,
+      15,
+      7,
+      6,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      2,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1175.5899657921677,
+    "sat": 14.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      8,
+      12
+     ],
+     "2": [
+      20,
+      4,
+      15,
+      2,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      9,
+      1,
+      16,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1181.2677282241002,
+    "sat": 14.5,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      9,
+      8,
+      12
+     ],
+     "2": [
+      20,
+      4,
+      15,
+      2,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1260.0277204829845,
+    "sat": 15.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      9,
+      16,
+      12
+     ],
+     "2": [
+      20,
+      4,
+      15,
+      2,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1316.244304852894,
+    "sat": 15.5,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      9,
+      8,
+      12
+     ],
+     "2": [
+      19,
+      4,
+      20,
+      15,
+      2,
+      14,
+      5
+     ],
+     "3": [
+      1,
+      16,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1342.803906725129,
+    "sat": 16.0,
+    "routes": {
+     "1": [
+      17,
+      10,
+      9,
+      8,
+      12
+     ],
+     "2": [
+      3,
+      19,
+      4,
+      20,
+      15,
+      2,
+      14,
+      5
+     ],
+     "3": [
+      1,
+      16,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1378.7784317040055,
+    "sat": 16.5,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      9,
+      8,
+      12
+     ],
+     "2": [
+      19,
+      4,
+      20,
+      15,
+      16,
+      2,
+      5,
+      14
+     ],
+     "3": [
+      1,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1456.1574163512707,
+    "sat": 17.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      9,
+      16,
+      12
+     ],
+     "2": [
+      19,
+      4,
+      20,
+      15,
+      2,
+      6,
+      5,
+      14
+     ],
+     "3": [
+      1,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1552.432566463233,
+    "sat": 17.5,
+    "routes": {
+     "1": [
+      3,
+      17,
+      9,
+      1,
+      16,
+      12
+     ],
+     "2": [
+      19,
+      4,
+      20,
+      15,
+      2,
+      6,
+      5,
+      14
+     ],
+     "3": [
+      11
+     ]
+    }
+   }
+  ],
+  "solves": [
+   {
+    "stage": 1,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 2.02838134765625,
+    "nodes": 64,
+    "gap": 0.0,
+    "bound": -374.6393523194222
+   },
+   {
+    "stage": 2,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 3.967108964920044,
+    "nodes": 110,
+    "gap": 0.0,
+    "bound": -8.499999999999325
+   },
+   {
+    "stage": 1,
+    "eps": 9.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 3.012608289718628,
+    "nodes": 59,
+    "gap": 0.0,
+    "bound": -374.3411682924677
+   },
+   {
+    "stage": 2,
+    "eps": 9.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 2.917792320251465,
+    "nodes": 108,
+    "gap": 0.0,
+    "bound": -9.499999999999162
+   },
+   {
+    "stage": 1,
+    "eps": 10.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 4.003814220428467,
+    "nodes": 99,
+    "gap": 0.0,
+    "bound": -360.916881046197
+   },
+   {
+    "stage": 2,
+    "eps": 10.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 4.225438594818115,
+    "nodes": 366,
+    "gap": 0.0,
+    "bound": -11.0
+   },
+   {
+    "stage": 1,
+    "eps": 11.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 5.504968166351318,
+    "nodes": 515,
+    "gap": 0.0,
+    "bound": -317.8893980796911
+   },
+   {
+    "stage": 2,
+    "eps": 11.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 9.801247119903564,
+    "nodes": 1977,
+    "gap": 0.0,
+    "bound": -11.499999999999995
+   },
+   {
+    "stage": 1,
+    "eps": 12.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 5.3905723094940186,
+    "nodes": 340,
+    "gap": 0.0,
+    "bound": -302.156454821118
+   },
+   {
+    "stage": 2,
+    "eps": 12.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 15.188907861709595,
+    "nodes": 4301,
+    "gap": 0.0,
+    "bound": -12.0
+   },
+   {
+    "stage": 1,
+    "eps": 12.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 4.9416823387146,
+    "nodes": 194,
+    "gap": 0.0,
+    "bound": -288.83560003362174
+   },
+   {
+    "stage": 2,
+    "eps": 12.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 4.530812740325928,
+    "nodes": 334,
+    "gap": 0.0,
+    "bound": -12.500000000000032
+   },
+   {
+    "stage": 1,
+    "eps": 13.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 4.504430770874023,
+    "nodes": 240,
+    "gap": 0.0,
+    "bound": -269.1100924999979
+   },
+   {
+    "stage": 2,
+    "eps": 13.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 3.9562809467315674,
+    "nodes": 278,
+    "gap": 0.0,
+    "bound": -13.0
+   },
+   {
+    "stage": 1,
+    "eps": 13.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 4.754018068313599,
+    "nodes": 338,
+    "gap": 0.0,
+    "bound": -244.99609800664632
+   },
+   {
+    "stage": 2,
+    "eps": 13.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 3.582519292831421,
+    "nodes": 279,
+    "gap": 0.0,
+    "bound": -13.5
+   },
+   {
+    "stage": 1,
+    "eps": 14.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 4.22311544418335,
+    "nodes": 218,
+    "gap": 0.0,
+    "bound": -224.41003420783227
+   },
+   {
+    "stage": 2,
+    "eps": 14.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 2.561123847961426,
+    "nodes": 147,
+    "gap": 0.0,
+    "bound": -14.0
+   },
+   {
+    "stage": 1,
+    "eps": 14.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 2.0609991550445557,
+    "nodes": 43,
+    "gap": 0.0,
+    "bound": -218.73227177590172
+   },
+   {
+    "stage": 2,
+    "eps": 14.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 1.0720279216766357,
+    "nodes": 207,
+    "gap": 0.0,
+    "bound": -14.499999999999998
+   },
+   {
+    "stage": 1,
+    "eps": 15.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 4.418353319168091,
+    "nodes": 310,
+    "gap": 0.0,
+    "bound": -139.97227951701586
+   },
+   {
+    "stage": 2,
+    "eps": 15.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 2.849170684814453,
+    "nodes": 478,
+    "gap": 0.0,
+    "bound": -15.0
+   },
+   {
+    "stage": 1,
+    "eps": 15.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 3.865548610687256,
+    "nodes": 242,
+    "gap": 0.0,
+    "bound": -83.75569514710608
+   },
+   {
+    "stage": 2,
+    "eps": 15.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.7017683982849121,
+    "nodes": 279,
+    "gap": 0.0,
+    "bound": -15.5
+   },
+   {
+    "stage": 1,
+    "eps": 16.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 2.835084915161133,
+    "nodes": 45,
+    "gap": 0.0,
+    "bound": -57.19609327487622
+   },
+   {
+    "stage": 2,
+    "eps": 16.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.8328113555908203,
+    "nodes": 65,
+    "gap": 0.0,
+    "bound": -15.999999999999996
+   },
+   {
+    "stage": 1,
+    "eps": 16.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.8519821166992188,
+    "nodes": 15,
+    "gap": 0.0,
+    "bound": -21.22156829599453
+   },
+   {
+    "stage": 2,
+    "eps": 16.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.5438113212585449,
+    "nodes": 20,
+    "gap": 0.0,
+    "bound": -16.5
+   },
+   {
+    "stage": 1,
+    "eps": 17.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.4083716869354248,
+    "nodes": 3,
+    "gap": 0.0,
+    "bound": 56.15741635126065
+   },
+   {
+    "stage": 2,
+    "eps": 17.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.15107178688049316,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -17.0
+   },
+   {
+    "stage": 1,
+    "eps": 17.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.03830099105834961,
+    "nodes": 0,
+    "gap": 0.0,
+    "bound": 152.43256646323294
+   },
+   {
+    "stage": 2,
+    "eps": 17.5,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.030704498291015625,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -17.5
+   },
+   {
+    "stage": 1,
+    "eps": 18.0,
+    "status": 2,
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "time_s": 0.026340723037719727,
+    "nodes": 0,
+    "gap": null,
+    "bound": null
+   }
+  ],
+  "total_time_s": 109.781170129776,
+  "time_limit_s": 3600.0,
+  "identical_to_exact_front": true
+ },
+ "S20-E1": {
+  "kind": "front",
+  "size": {
+   "variables": 1400,
+   "binaries": 1340,
+   "constraints": 1470,
+   "nonzeros": 6264
+  },
+  "points": [
+   {
+    "cost": 1025.3606476805771,
+    "sat": 9.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      15,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      10,
+      18,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1025.6588317075343,
+    "sat": 10.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      15,
+      12
+     ],
+     "2": [
+      4,
+      20,
+      18,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1039.083118953803,
+    "sat": 12.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      10,
+      9,
+      8,
+      12
+     ],
+     "2": [
+      4,
+      20,
+      18,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1085.9036667480373,
+    "sat": 13.0,
+    "routes": {
+     "1": [
+      17,
+      10,
+      9,
+      8,
+      12
+     ],
+     "2": [
+      3,
+      4,
+      20,
+      18,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1105.4504581321676,
+    "sat": 14.0,
+    "routes": {
+     "1": [
+      17,
+      10,
+      9,
+      8,
+      2,
+      12
+     ],
+     "2": [
+      3,
+      4,
+      20,
+      18,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1146.0559941705587,
+    "sat": 15.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      1,
+      15,
+      16,
+      12
+     ],
+     "2": [
+      20,
+      10,
+      4,
+      8,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      9,
+      2,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1177.5317391447434,
+    "sat": 16.0,
+    "routes": {
+     "1": [
+      17,
+      10,
+      9,
+      8,
+      2,
+      12
+     ],
+     "2": [
+      3,
+      4,
+      20,
+      15,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      1,
+      16,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1267.195982674243,
+    "sat": 17.0,
+    "routes": {
+     "1": [
+      3,
+      17,
+      9,
+      1,
+      16,
+      2,
+      12
+     ],
+     "2": [
+      20,
+      10,
+      4,
+      8,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      6,
+      11
+     ]
+    }
+   },
+   {
+    "cost": 1367.71392290314,
+    "sat": 18.0,
+    "routes": {
+     "1": [
+      17,
+      9,
+      1,
+      16,
+      2,
+      12
+     ],
+     "2": [
+      3,
+      4,
+      20,
+      15,
+      7,
+      5,
+      14
+     ],
+     "3": [
+      19,
+      6,
+      11
+     ]
+    }
+   }
+  ],
+  "solves": [
+   {
+    "stage": 1,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 1.1003172397613525,
+    "nodes": 45,
+    "gap": 0.0,
+    "bound": -374.6393523194228
+   },
+   {
+    "stage": 2,
+    "eps": null,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 1.6084270477294922,
+    "nodes": 39,
+    "gap": 0.0,
+    "bound": -9.000000000005294
+   },
+   {
+    "stage": 1,
+    "eps": 10.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 1.0507071018218994,
+    "nodes": 33,
+    "gap": 0.0,
+    "bound": -374.3411682924655
+   },
+   {
+    "stage": 2,
+    "eps": 10.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.9409723281860352,
+    "nodes": 31,
+    "gap": 0.0,
+    "bound": -9.999999999999995
+   },
+   {
+    "stage": 1,
+    "eps": 11.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 1.0441160202026367,
+    "nodes": 46,
+    "gap": 0.0,
+    "bound": -360.91688104619686
+   },
+   {
+    "stage": 2,
+    "eps": 11.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 2.108652114868164,
+    "nodes": 62,
+    "gap": 0.0,
+    "bound": -11.999999999999975
+   },
+   {
+    "stage": 1,
+    "eps": 13.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 1.8010075092315674,
+    "nodes": 65,
+    "gap": 0.0,
+    "bound": -314.09633325196774
+   },
+   {
+    "stage": 2,
+    "eps": 13.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 1.5544064044952393,
+    "nodes": 96,
+    "gap": 0.0,
+    "bound": -13.0
+   },
+   {
+    "stage": 1,
+    "eps": 14.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 1.7205724716186523,
+    "nodes": 64,
+    "gap": 0.0,
+    "bound": -294.5495418678322
+   },
+   {
+    "stage": 2,
+    "eps": 14.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 1.4358527660369873,
+    "nodes": 90,
+    "gap": 0.0,
+    "bound": -13.999999999999982
+   },
+   {
+    "stage": 1,
+    "eps": 15.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 2.0514109134674072,
+    "nodes": 105,
+    "gap": 0.0,
+    "bound": -253.94400582944104
+   },
+   {
+    "stage": 2,
+    "eps": 15.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.997260332107544,
+    "nodes": 160,
+    "gap": 0.0,
+    "bound": -15.0
+   },
+   {
+    "stage": 1,
+    "eps": 16.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 2.0092129707336426,
+    "nodes": 39,
+    "gap": 0.0,
+    "bound": -222.46826085525652
+   },
+   {
+    "stage": 2,
+    "eps": 16.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 1.6201400756835938,
+    "nodes": 213,
+    "gap": 0.0,
+    "bound": -15.999999999999895
+   },
+   {
+    "stage": 1,
+    "eps": 17.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 2.0064377784729004,
+    "nodes": 84,
+    "gap": 0.0,
+    "bound": -132.80401732575706
+   },
+   {
+    "stage": 2,
+    "eps": 17.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.6502609252929688,
+    "nodes": 41,
+    "gap": 0.0,
+    "bound": -17.0
+   },
+   {
+    "stage": 1,
+    "eps": 18.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.7731645107269287,
+    "nodes": 15,
+    "gap": 0.0,
+    "bound": -32.28607709686085
+   },
+   {
+    "stage": 2,
+    "eps": 18.0,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "time_s": 0.2731785774230957,
+    "nodes": 1,
+    "gap": 0.0,
+    "bound": -18.0
+   },
+   {
+    "stage": 1,
+    "eps": 19.0,
+    "status": 2,
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "time_s": 0.03942751884460449,
+    "nodes": 0,
+    "gap": null,
+    "bound": null
+   }
+  ],
+  "total_time_s": 24.785524606704712,
+  "time_limit_s": 3600.0,
+  "identical_to_exact_front": true
+ },
+ "M40:extremes": {
+  "kind": "extremes",
+  "size": {
+   "variables": 10360,
+   "binaries": 10120,
+   "constraints": 10619,
+   "nonzeros": 48716
+  },
+  "min_cost": {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "time_s": 1329.0627381801605,
+   "nodes": 58747,
+   "gap": 0.0,
+   "bound": 1631.5864538048022,
+   "value": 1631.5864538048022
+  },
+  "max_sat": {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "time_s": 4.459205627441406,
+   "nodes": 1,
+   "gap": 0.0,
+   "bound": 36.5,
+   "value": 36.5
+  },
+  "time_limit_s": 1800.0
+ },
+ "M60:extremes": {
+  "kind": "extremes",
+  "size": {
+   "variables": 37860,
+   "binaries": 37260,
+   "constraints": 38491,
+   "nonzeros": 180337
+  },
+  "min_cost": {
+   "status": 1,
+   "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "time_s": 1800.4491047859192,
+   "nodes": 14644,
+   "gap": 0.09786924028239742,
+   "bound": 2296.0832514726535,
+   "value": 2465.8073669705736
+  },
+  "max_sat": {
+   "status": 0,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "time_s": 16.924919843673706,
+   "nodes": 1,
+   "gap": 0.0,
+   "bound": 60.0,
+   "value": 60.0
+  },
+  "time_limit_s": 1800.0
+ },
+ "L80:extremes": {
+  "kind": "extremes",
+  "size": {
+   "variables": 99680,
+   "binaries": 98480,
+   "constraints": 100926,
+   "nonzeros": 477125
+  },
+  "min_cost": {
+   "status": 1,
+   "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "time_s": 1800.856864452362,
+   "nodes": 2054,
+   "gap": 0.27923874150835937,
+   "bound": 3022.166770975069,
+   "value": 3563.0408158970386
+  },
+  "max_sat": {
+   "status": 1,
+   "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+   "time_s": 1800.5397243499756,
+   "nodes": 518,
+   "gap": 0.12154696132592477,
+   "bound": 101.49999999999619,
+   "value": 90.5
+  },
+  "time_limit_s": 1800.0
+ }
+}

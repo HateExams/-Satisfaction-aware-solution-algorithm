@@ -1,0 +1,38 @@
+\begin{table}[H]
+\centering
+\small
+\caption{HV ratio with the binding skill bound $E=1$ (multi-day instances).}
+\label{tab:e1-hv-md}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Instance & NSGA-II & MOEA/D & SPEA2 & IMOABC & QMOEA & MO-ALNS & QMEA-K & QMEA-SK \\
+\midrule
+D-S8 & 0.919$^{-}$ & 0.930$^{-}$ & 0.940$^{-}$ & 0.806$^{-}$ & 0.942$^{-}$ & 0.950$^{-}$ & 0.887$^{-}$ & \textbf{0.960}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.073)}$^{\phantom{\approx}}$ & {\footnotesize (0.039)}$^{\phantom{\approx}}$ & {\footnotesize (0.022)}$^{\phantom{\approx}}$ & {\footnotesize (0.014)}$^{\phantom{\approx}}$ & {\footnotesize (0.020)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.096)}$^{\phantom{\approx}}$ & {\footnotesize (0.020)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-S10 & 0.816$^{-}$ & 0.823$^{-}$ & 0.819$^{-}$ & 0.642$^{-}$ & 0.814$^{-}$ & 0.939$^{-}$ & 0.800$^{-}$ & \textbf{0.965}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.042)}$^{\phantom{\approx}}$ & {\footnotesize (0.051)}$^{\phantom{\approx}}$ & {\footnotesize (0.048)}$^{\phantom{\approx}}$ & {\footnotesize (0.018)}$^{\phantom{\approx}}$ & {\footnotesize (0.032)}$^{\phantom{\approx}}$ & {\footnotesize (0.000)}$^{\phantom{\approx}}$ & {\footnotesize (0.056)}$^{\phantom{\approx}}$ & {\footnotesize (0.030)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-M40 & 0.824$^{-}$ & 0.833$^{-}$ & 0.829$^{-}$ & 0.370$^{-}$ & 0.783$^{-}$ & 0.897$^{-}$ & 0.771$^{-}$ & \textbf{0.927}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.045)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ & {\footnotesize (0.049)}$^{\phantom{\approx}}$ & {\footnotesize (0.022)}$^{\phantom{\approx}}$ & {\footnotesize (0.046)}$^{\phantom{\approx}}$ & {\footnotesize (0.018)}$^{\phantom{\approx}}$ & {\footnotesize (0.047)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-M60 & 0.765$^{-}$ & 0.778$^{-}$ & 0.738$^{-}$ & 0.287$^{-}$ & 0.691$^{-}$ & 0.906$^{-}$ & 0.728$^{-}$ & \textbf{0.937}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.033)}$^{\phantom{\approx}}$ & {\footnotesize (0.025)}$^{\phantom{\approx}}$ & {\footnotesize (0.016)}$^{\phantom{\approx}}$ & {\footnotesize (0.024)}$^{\phantom{\approx}}$ & {\footnotesize (0.032)}$^{\phantom{\approx}}$ & {\footnotesize (0.015)}$^{\phantom{\approx}}$ & {\footnotesize (0.030)}$^{\phantom{\approx}}$ & {\footnotesize (0.012)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-L80 & 0.688$^{-}$ & 0.729$^{-}$ & 0.644$^{-}$ & 0.282$^{-}$ & 0.617$^{-}$ & 0.931$^{-}$ & 0.678$^{-}$ & \textbf{0.959}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.020)}$^{\phantom{\approx}}$ & {\footnotesize (0.025)}$^{\phantom{\approx}}$ & {\footnotesize (0.031)}$^{\phantom{\approx}}$ & {\footnotesize (0.017)}$^{\phantom{\approx}}$ & {\footnotesize (0.028)}$^{\phantom{\approx}}$ & {\footnotesize (0.012)}$^{\phantom{\approx}}$ & {\footnotesize (0.020)}$^{\phantom{\approx}}$ & {\footnotesize (0.011)}$^{\phantom{\approx}}$ \\
+\addlinespace
+D-G100 & 0.668$^{-}$ & 0.735$^{-}$ & 0.613$^{-}$ & 0.263$^{-}$ & 0.574$^{-}$ & 0.929$^{-}$ & 0.635$^{-}$ & \textbf{0.965}$^{\phantom{\approx}}$ \\
+ & {\footnotesize (0.035)}$^{\phantom{\approx}}$ & {\footnotesize (0.021)}$^{\phantom{\approx}}$ & {\footnotesize (0.023)}$^{\phantom{\approx}}$ & {\footnotesize (0.016)}$^{\phantom{\approx}}$ & {\footnotesize (0.030)}$^{\phantom{\approx}}$ & {\footnotesize (0.012)}$^{\phantom{\approx}}$ & {\footnotesize (0.019)}$^{\phantom{\approx}}$ & {\footnotesize (0.016)}$^{\phantom{\approx}}$ \\
+\midrule
+$+/-/\approx$ & 0/6/0$^{\phantom{\approx}}$ & 0/6/0$^{\phantom{\approx}}$ & 0/6/0$^{\phantom{\approx}}$ & 0/6/0$^{\phantom{\approx}}$ & 0/6/0$^{\phantom{\approx}}$ & 0/6/0$^{\phantom{\approx}}$ & 0/6/0$^{\phantom{\approx}}$ & --$^{\phantom{\approx}}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: Instances of Section~\ref{sec:instances} with the binding skill bound $E=1$, parameters tuned for $E=2$, 20 runs, budget $1200|I|$ ($1200|V|$). HV ratio against the exact front for S10, S15, S20, D-S8 and D-S10 and against the union of all $E=1$ runs otherwise; mean with the standard deviation below. Superscripts $+$, $-$, $\approx$: significantly better than, worse than or not significantly different from QMEA-SK (two-sided Mann--Whitney $U$ test, 5\%).
+\end{minipage}
+\end{table}

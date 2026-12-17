@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Friedman average ranks and Holm-adjusted $p$-values: HV ratio of QMEA-SK and its ablated variants.}
+\label{tab:control-ablation-ranks}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Single-day instances} & \multicolumn{2}{c}{Multi-day instances} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Algorithm & Rank & $p$ (Holm) & Rank & $p$ (Holm) \\
+\midrule
+QMEA-SK & 3.06 & -- & 2.69 & -- \\
+QMEA-SK/-FW & 3.28 & 1.000 & 2.56 & 1.000 \\
+QMEA-SK/-LS & 3.83 & 1.000 & 2.81 & 1.000 \\
+QMEA-SK/-SK & 3.28 & 1.000 & 3.44 & 1.000 \\
+QMEA-SK/-QO & 3.39 & 1.000 & 5.06 & 0.188 \\
+QMEA-SK/-QL & 4.61 & 0.977 & 4.44 & 0.156 \\
+QMEA-SK/-PR & 6.56 & 0.023 & 7.00 & 0.047 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.9\linewidth}
+\footnotesize
+Notes: Ranks are computed per instance on the mean value (1 = best) and averaged over the instances. Friedman test, single-day: $\chi^2=19.15$, $p=0.004$; multi-day: $\chi^2=29.45$, $p<0.001$. The $p$-values compare QMEA-SK with each algorithm by the Wilcoxon signed-rank test on the per-instance means, with Holm's correction.
+\end{minipage}
+\end{table}

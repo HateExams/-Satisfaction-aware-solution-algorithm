@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\small
+\caption{HV ratio of weekly plans made with static familiarity, with day-by-day updated familiarity (sequential planner) and with endogenous familiarity, all evaluated under the endogenous-familiarity model.}
+\label{tab:control-sequential}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Sequential, day by day} & & \\
+\cmidrule(lr){3-5}
+Instance & Static & 5 paths & 11 paths & 55 paths & Endogenous & CPU (s) \\
+Evaluations & 1 & 0.5 & 1.1 & 5.5 & 1 & path / run \\
+\midrule
+D-M40 & 0.942 & 0.830 & 0.886 & 0.913 & 0.999 & 53 / 124 \\
+D-L80 & 0.978 & 0.923 & 0.979 & 0.995 & 0.988 & 195 / 690 \\
+GLA-40 & 0.658 & 0.707 & 0.818 & 0.852 & 0.999 & 445 / 2177 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+Notes: HV ratio of the non-dominated union of the plans of each planner against the union of all plans. Static and endogenous: archives of 10 QMEA-SK runs of $1200|V|$ evaluations each. Sequential: one path fixes the plan of each day with the preference $\lambda$ and keeps the whole front of the last day; 5 paths use $\lambda\in\{0,0.2,0.5,0.8,1\}$ and 11 paths $\lambda\in\{0,0.1,\dots,1\}$ of one seed (mean over five seeds), 55 paths pool the five seeds. Evaluations: budget relative to the 10 runs of the endogenous planner. CPU: mean seconds per sequential path and per QMEA-SK run of the main experiment.
+\end{minipage}
+\end{table}
